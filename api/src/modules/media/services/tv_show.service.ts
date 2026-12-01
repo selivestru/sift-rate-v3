@@ -115,7 +115,7 @@ export class TvShowService {
     const cacheKey = buildDetailCacheKey('tv', id, language)
 
     const cached = await this.cache.get<TvShowDetail>(cacheKey)
-    if (cached) return cached
+    if (cached) return this.withReleasedSeasons(cached)
 
     const url = new URL(`${this.TMDB_API_URL}/tv/${id}`)
     url.searchParams.set('api_key', this.config.get('TMDB_API_KEY', { infer: true }))
@@ -157,12 +157,23 @@ export class TvShowService {
       }),
     )
 
-    return result
+    return this.withReleasedSeasons(result)
   }
 
   private buildImageUrl(path: string | null | undefined, size: TmdbImageSize): string | null {
     if (!path) return null
     return `${this.TMDB_IMAGE_URL}/${size}${path}`
+  }
+
+  private withReleasedSeasons(detail: TvShowDetail): TvShowDetail {
+    const today = new Date().toISOString().slice(0, 10)
+
+    return {
+      ...detail,
+      seasons: detail.seasons.filter(
+        (season) => /^\d{4}-\d{2}-\d{2}$/.test(season.airDate) && season.airDate <= today,
+      ),
+    }
   }
 
   private mapPerson(person: {

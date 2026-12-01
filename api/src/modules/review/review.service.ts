@@ -129,10 +129,19 @@ export class ReviewService {
 
     const existing = await this.prisma.review.findFirst({
       where: { id: reviewId, userId },
+      include: { media: true },
     })
 
     if (!existing) {
       throw new NotFoundException('Review not found')
+    }
+
+    if (existing.seasonNumber != null) {
+      await this.mediaService.assertSeasonExists(
+        existing.media.mediaType,
+        existing.media.externalId,
+        existing.seasonNumber,
+      )
     }
 
     const review = await this.prisma.review.update({

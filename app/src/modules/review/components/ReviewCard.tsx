@@ -53,7 +53,7 @@ export const ReviewCard = ({ review, seasonReviews }: ReviewCardProps) => {
             'linear-gradient(to left, color-mix(in oklab, var(--card-accent) 12%, transparent), transparent 52%)',
         }}
       />
-      {isPerfect && <PerfectStardust />}
+      {isPerfect && !isShowGroupHeader && <PerfectStardust />}
 
       {!isShowGroupHeader && (
         <div className="absolute top-3 right-3 z-10 flex gap-1 opacity-0 sm:opacity-100">
@@ -192,22 +192,24 @@ export const ReviewCard = ({ review, seasonReviews }: ReviewCardProps) => {
           </span>
         </div>
 
-        <blockquote
-          className={cn(
-            'bg-muted rounded-r-lg border-l-2 py-2.5 pr-3 pl-3.5 text-sm leading-relaxed',
-            hasContent && isPerfect ? 'border-l-rating' : 'border-(--card-accent)/40',
-          )}
-        >
-          {hasContent ? (
-            <p className="text-foreground leading-relaxed wrap-anywhere hyphens-auto whitespace-pre-wrap italic">
-              {review.content}
-            </p>
-          ) : (
-            <p className="text-muted-foreground leading-relaxed wrap-break-word italic">
-              {content.noWrittenReview.value}
-            </p>
-          )}
-        </blockquote>
+        {!isShowGroupHeader && (
+          <blockquote
+            className={cn(
+              'bg-muted rounded-r-lg border-l-2 py-2.5 pr-3 pl-3.5 text-sm leading-relaxed',
+              hasContent && isPerfect ? 'border-l-rating' : 'border-(--card-accent)/40',
+            )}
+          >
+            {hasContent ? (
+              <p className="text-foreground leading-relaxed wrap-anywhere hyphens-auto whitespace-pre-wrap italic">
+                {review.content}
+              </p>
+            ) : (
+              <p className="text-muted-foreground leading-relaxed wrap-break-word italic">
+                {content.noWrittenReview.value}
+              </p>
+            )}
+          </blockquote>
+        )}
 
         {seasonReviews && seasonReviews.length > 0 && (
           <div className="bg-muted/60 border-border rounded-lg border p-2">
