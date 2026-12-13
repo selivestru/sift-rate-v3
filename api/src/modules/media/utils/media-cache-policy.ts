@@ -19,7 +19,7 @@ const ACTIVE_TV_STATUSES = new Set(['Pilot', 'In Production', 'Returning Series'
 
 export type SearchCacheKind = 'movie' | 'tv' | 'game' | 'book' | 'track' | 'album'
 
-export type DetailCacheKind = SearchCacheKind
+export type DetailCacheKind = SearchCacheKind | 'person' | 'artist'
 
 const normalizeSearchQuery = (query: string) => query.trim().toLowerCase().replace(/\s+/g, ' ')
 

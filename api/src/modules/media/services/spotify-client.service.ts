@@ -33,13 +33,6 @@ interface SpotifyTokenResponse {
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-const readRetryAfterMs = (response?: Response): number => {
-  const seconds = Number(response?.headers.get('retry-after'))
-  if (!Number.isFinite(seconds) || seconds < 0) return RETRY_DELAY_MS
-
-  return Math.min(seconds * 1000, RATE_LIMIT_MAX_WAIT_MS)
-}
-
 @Injectable()
 export class SpotifyClientService {
   private cachedToken: { value: string; expiresAtMs: number } | null = null
@@ -78,7 +71,11 @@ export class SpotifyClientService {
           }
 
           if (status === 429) {
-            await delay(readRetryAfterMs(error.response))
+            const waitMs = Number(error.response.headers.get('retry-after')) * 1000
+            if (!(waitMs > 0 && waitMs <= RATE_LIMIT_MAX_WAIT_MS) || attempt === GET_MAX_ATTEMPTS) {
+              throw new ServiceUnavailableException('Spotify rate limit exceeded')
+            }
+            await delay(waitMs)
             continue
           }
         }

@@ -1,19 +1,10 @@
+import { Link } from '@tanstack/react-router'
 import { useIntlayer } from 'react-intlayer'
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '~/common/ui/Carousel'
-import { cn } from '~/common/utils/cn'
+import { Carousel } from '~/common/ui/Carousel'
 
 import type { MediaPerson } from '../types/media-person.types'
 import { PersonCard } from './PersonCard'
-
-const carouselNavClassName =
-  'static! top-auto right-auto bottom-auto left-auto! size-8 translate-none! shadow-none'
 
 interface PersonCarouselProps {
   people: MediaPerson[]
@@ -34,35 +25,27 @@ export const PersonCarousel = ({
   const resolvedTitle = title ?? content.cast.value
   if (people.length === 0) return null
 
-  const headingId = titleId ?? 'person-carousel-heading'
-
   return (
-    <section className={cn('', className)} aria-labelledby={headingId}>
-      <Carousel opts={{ align: 'start', dragFree: true }} className="w-full max-w-full">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 id={headingId} className="text-foreground text-lg font-semibold">
-            {resolvedTitle}
-          </h2>
-          <div className="flex shrink-0 items-center gap-1">
-            <CarouselPrevious className={carouselNavClassName} />
-            <CarouselNext className={carouselNavClassName} />
-          </div>
-        </div>
-        <CarouselContent className="-ml-3">
-          {people.map((person) => (
-            <CarouselItem
-              key={`${person.id}-${person.character ?? person.job ?? ''}`}
-              className="basis-[30%] pl-3 sm:basis-1/4 md:basis-1/5"
-            >
-              <PersonCard
-                name={person.name}
-                profileUrl={person.profileUrl}
-                subtitle={subtitleKey === 'character' ? person.character : person.job}
-              />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </Carousel>
-    </section>
+    <Carousel
+      title={resolvedTitle}
+      headingId={titleId}
+      className={className}
+      itemClassName="basis-[30%] sm:basis-1/4 md:basis-1/5"
+    >
+      {people.map((person) => (
+        <Link
+          key={`${person.id}-${person.character ?? person.job ?? ''}`}
+          to="/discover/person/$externalId"
+          params={{ externalId: person.id }}
+          className="focus-visible:outline-ring block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <PersonCard
+            name={person.name}
+            profileUrl={person.profileUrl}
+            subtitle={subtitleKey === 'character' ? person.character : person.job}
+          />
+        </Link>
+      ))}
+    </Carousel>
   )
 }

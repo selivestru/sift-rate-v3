@@ -65,7 +65,12 @@ const UserFeedList = ({ username }: UserFeedProps) => {
 
       <div className="divide-border divide-y">
         {groups.map((group) => (
-          <FeedReviewCard key={group.item.id} item={group.item} seasonItems={group.seasonReviews} />
+          <FeedReviewCard
+            key={group.item.id}
+            item={group.item}
+            seasonItems={group.seasonReviews}
+            showRating={group.showReview != null}
+          />
         ))}
       </div>
 

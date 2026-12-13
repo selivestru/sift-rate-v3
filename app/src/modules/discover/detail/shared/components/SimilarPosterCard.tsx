@@ -33,7 +33,7 @@ export const SimilarPosterCard = ({
         className,
       )}
     >
-      <div className="bg-muted ring-border relative aspect-2/3 w-full overflow-hidden rounded-xl ring-1">
+      <div className="bg-muted ring-border relative aspect-2/3 w-full shrink-0 overflow-hidden rounded-xl ring-1">
         {item.posterUrl ? (
           <img
             src={item.posterUrl}
@@ -53,10 +53,12 @@ export const SimilarPosterCard = ({
         )}
       </div>
       <div className="px-0.5">
-        <p className="text-foreground line-clamp-2 h-[2.40625rem] text-sm leading-snug font-medium">
+        <p className="text-foreground line-clamp-2 text-sm leading-snug font-medium">
           {item.title}
         </p>
-        <p className="text-muted-foreground h-[1.03125rem] text-xs tabular-nums">{item.year}</p>
+        <p className="text-muted-foreground mt-0.5 h-[1.03125rem] text-xs tabular-nums">
+          {item.year}
+        </p>
       </div>
     </Link>
   )

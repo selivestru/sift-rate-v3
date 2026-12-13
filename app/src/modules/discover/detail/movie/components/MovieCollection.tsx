@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
+import ImdbLogo from '~/common/assets/icons/imdb.svg?react'
 import { RatingBadge } from '~/common/ui/RatingBadge'
 import { cn } from '~/common/utils/cn'
 
@@ -27,7 +28,7 @@ export const MovieCollection = ({ collection, currentMovieId }: MovieCollectionP
               to="/discover/movie/$externalId"
               params={{ externalId: part.id }}
               className={cn(
-                'flex items-center justify-between gap-4 py-2',
+                'grid min-h-11 grid-cols-[minmax(0,1fr)_4ch_4rem_2rem] items-center gap-1.5 py-2 sm:gap-4',
                 'text-sm transition-colors hover:text-foreground',
                 'focus-visible:ring-ring rounded-md focus-visible:ring-2 focus-visible:outline-none',
               )}
@@ -43,10 +44,13 @@ export const MovieCollection = ({ collection, currentMovieId }: MovieCollectionP
                 </span>
                 <span className="text-foreground truncate font-medium">{part.title}</span>
               </span>
-              <span className="text-muted-foreground flex shrink-0 items-center gap-4 tabular-nums">
-                {part.year && <span>{part.year}</span>}
-                {part.rating != null && part.rating > 0 && <RatingBadge rating={part.rating} />}
-              </span>
+              <span className="text-muted-foreground tabular-nums">{part.year}</span>
+              {part.rating != null && part.rating > 0 && (
+                <>
+                  <RatingBadge rating={part.rating} className="w-full" />
+                  <ImdbLogo className="h-auto w-8" role="img" aria-label="IMDb" />
+                </>
+              )}
             </Link>
           </li>
         ))}

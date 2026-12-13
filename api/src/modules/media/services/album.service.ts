@@ -16,8 +16,7 @@ import {
   resolveMusicDetailTtlSeconds,
   SEARCH_CACHE_TTL_SECONDS,
 } from '../utils/media-cache-policy'
-import { fetchArtistEnrichment } from '../utils/spotify-artist-enrichment'
-import { fetchArtistPictures } from '../utils/spotify-artist-pictures'
+import { ArtistService } from './artist.service'
 import { MediaCacheService } from './media-cache.service'
 import { pickSpotifyImage, SpotifyClientService } from './spotify-client.service'
 
@@ -31,6 +30,7 @@ export class AlbumService {
   constructor(
     private readonly spotify: SpotifyClientService,
     private readonly cache: MediaCacheService,
+    private readonly artists: ArtistService,
   ) {}
 
   async search({ q, page }: SearchMediaQueryDto): Promise<MediaSearchResponse<AlbumSearchItem>> {
@@ -75,31 +75,9 @@ export class AlbumService {
     if (cached) return cached
 
     const album = await this.spotify.get<SpotifyAlbumRaw>(`/albums/${id}`)
-    const artistId = album.artists?.[0]?.id
     const tracks = await this.fetchAllTracks(id, album.tracks?.items)
     const trackCount = album.total_tracks ?? tracks.length
-
-    const [enrichment, pictures] = await Promise.all([
-      fetchArtistEnrichment(
-        this.spotify,
-        { id: artistId, name: album.artists?.[0]?.name },
-        {
-          excludeAlbumId: album.id,
-        },
-      ),
-      fetchArtistPictures(
-        this.spotify,
-        this.cache,
-        (album.artists ?? []).map((artist) => artist.id),
-      ),
-    ])
-
-    const contributors = (album.artists ?? []).map((artist) => ({
-      id: artist.id,
-      name: artist.name,
-      pictureUrl: pictures.get(artist.id) ?? null,
-      role: 'Artist',
-    }))
+    const credits = await this.artists.getMusicCredits(album.artists, { excludeAlbumId: album.id })
 
     const result: AlbumDetail = {
       id: album.id,
@@ -112,10 +90,8 @@ export class AlbumService {
       releaseDate: album.release_date ?? '',
       explicit: false,
       trackCount,
-      contributors,
+      ...credits,
       tracks,
-      topTracks: enrichment.topTracks,
-      artistAlbums: enrichment.artistAlbums,
     }
 
     await this.cache.set(cacheKey, result, resolveMusicDetailTtlSeconds(result.releaseDate))

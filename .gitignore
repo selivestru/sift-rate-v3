@@ -25,3 +25,4 @@ backups/
 id_rsa
 id_ed25519
 docker-compose.release.yml
+.playwright-mcp

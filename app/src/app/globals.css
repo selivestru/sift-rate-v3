@@ -88,12 +88,12 @@
   --radius-4xl: calc(var(--radius) * 3);
 }
 
-html {
-  @apply scrollbar-gutter-stable;
+body {
+  @apply bg-background text-foreground relative min-h-dvh scrollbar-gutter-stable overflow-x-hidden font-sans antialiased;
 }
 
-body {
-  @apply bg-background text-foreground relative min-h-dvh overflow-x-hidden font-sans antialiased;
+body:has(> .yarl__portal) {
+  @apply h-full overflow-hidden overscroll-none;
 }
 
 button:not(:disabled),

@@ -33,7 +33,7 @@ export const TvSeasonCard = ({
 
   return (
     <div className="group flex h-full w-full flex-col gap-2 transition-transform duration-300 hover:scale-[1.03]">
-      <div className="bg-muted ring-border group-hover:ring-border relative aspect-2/3 w-full overflow-hidden rounded-xl ring-1 transition-[box-shadow,ring-color] duration-300 group-hover:shadow-lg">
+      <div className="bg-muted ring-border group-hover:ring-border relative aspect-2/3 w-full shrink-0 overflow-hidden rounded-xl ring-1 transition-[box-shadow,ring-color] duration-300 group-hover:shadow-lg">
         {posterUrl ? (
           <img
             src={posterUrl}
@@ -100,10 +100,10 @@ export const TvSeasonCard = ({
       </div>
 
       <div className="px-0.5">
-        <p className="text-foreground line-clamp-2 h-[2.40625rem] text-sm leading-snug font-medium">
+        <p className="text-foreground line-clamp-2 text-sm leading-snug font-medium">
           {season.name}
         </p>
-        <p className="text-muted-foreground h-[1.03125rem] text-xs tabular-nums">
+        <p className="text-muted-foreground mt-0.5 h-[1.03125rem] text-xs tabular-nums">
           {season.episodeCount > 0 ? content.episodeCount(season.episodeCount) : null}
         </p>
       </div>

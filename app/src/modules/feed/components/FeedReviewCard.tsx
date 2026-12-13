@@ -19,12 +19,14 @@ interface FeedReviewCardProps {
   item: FeedItem
   seasonItems?: FeedItem[]
   showSeasonPoster?: boolean
+  showRating?: boolean
 }
 
 export const FeedReviewCard = ({
   item,
   seasonItems,
   showSeasonPoster = false,
+  showRating = true,
 }: FeedReviewCardProps) => {
   const { locale } = useAppLocale()
   const shared = useIntlayer('shared')
@@ -127,7 +129,9 @@ export const FeedReviewCard = ({
                     {content.seasonChip({ season: item.seasonNumber })}
                   </Badge>
                 )}
-                <RatingBadge rating={item.rating} variant={isPerfect ? 'rating' : 'default'} />
+                {showRating && (
+                  <RatingBadge rating={item.rating} variant={isPerfect ? 'rating' : 'default'} />
+                )}
               </div>
 
               <Link

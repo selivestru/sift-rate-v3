@@ -14,8 +14,7 @@ import {
   resolveMusicDetailTtlSeconds,
   SEARCH_CACHE_TTL_SECONDS,
 } from '../utils/media-cache-policy'
-import { fetchArtistEnrichment } from '../utils/spotify-artist-enrichment'
-import { fetchArtistPictures } from '../utils/spotify-artist-pictures'
+import { ArtistService } from './artist.service'
 import { MediaCacheService } from './media-cache.service'
 import { pickSpotifyImage, SpotifyClientService } from './spotify-client.service'
 
@@ -27,6 +26,7 @@ export class TrackService {
   constructor(
     private readonly spotify: SpotifyClientService,
     private readonly cache: MediaCacheService,
+    private readonly artists: ArtistService,
   ) {}
 
   async search({ q, page }: SearchMediaQueryDto): Promise<MediaSearchResponse<TrackSearchItem>> {
@@ -72,45 +72,22 @@ export class TrackService {
     if (cached) return cached
 
     const track = await this.spotify.get<SpotifyTrackRaw>(`/tracks/${id}`)
-    const primaryArtist = track.artists?.[0]
-    const albumId = track.album?.id ?? ''
-
-    const [enrichment, pictures] = await Promise.all([
-      fetchArtistEnrichment(
-        this.spotify,
-        { id: primaryArtist?.id, name: primaryArtist?.name },
-        {
-          excludeTrackId: track.id,
-          excludeAlbumId: albumId,
-        },
-      ),
-      fetchArtistPictures(
-        this.spotify,
-        this.cache,
-        (track.artists ?? []).map((artist) => artist.id),
-      ),
-    ])
-
-    const contributors = (track.artists ?? []).map((artist) => ({
-      id: artist.id,
-      name: artist.name,
-      pictureUrl: pictures.get(artist.id) ?? null,
-      role: 'Artist',
-    }))
+    const credits = await this.artists.getMusicCredits(track.artists, {
+      excludeTrackId: track.id,
+      excludeAlbumId: track.album?.id,
+    })
 
     const result: TrackDetail = {
       id: track.id,
       title: track.name,
-      artistName: primaryArtist?.name ?? 'Unknown Artist',
+      artistName: track.artists?.[0]?.name ?? 'Unknown Artist',
       spotifyUrl: track.external_urls?.spotify ?? null,
       album: track.album ? { id: track.album.id, title: track.album.name } : null,
       coverUrl: pickSpotifyImage(track.album?.images),
       releaseDate: track.album?.release_date ?? '',
       duration: Math.round(track.duration_ms / 1000),
       explicit: track.explicit,
-      contributors,
-      topTracks: enrichment.topTracks,
-      artistAlbums: enrichment.artistAlbums,
+      ...credits,
     }
 
     await this.cache.set(cacheKey, result, resolveMusicDetailTtlSeconds(result.releaseDate))

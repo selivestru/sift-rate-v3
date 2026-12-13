@@ -8,6 +8,16 @@ const commonUiContent = {
       uk: 'Галерея зображень',
       ru: 'Галерея изображений',
     }),
+    lightboxSlide: t({
+      en: 'Image',
+      uk: 'Зображення',
+      ru: 'Изображение',
+    }),
+    lightboxCarousel: t({
+      en: 'Carousel',
+      uk: 'Карусель',
+      ru: 'Карусель',
+    }),
     imageOf: insert(
       t({
         en: '{{current}} of {{total}}',
