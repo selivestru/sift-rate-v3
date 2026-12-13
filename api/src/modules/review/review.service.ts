@@ -7,6 +7,7 @@ import { ReviewItem, ReviewsResponse, ReviewStatsResponse } from './types/review
 import { getCreatedAtFilter } from './utils/getCreatedAtFilter'
 import { DEFAULT_PAGE_SIZE } from '~/common/constants/pagination'
 import { omit } from '~/common/utils/omit'
+import { Prisma } from '~/generated/prisma/client'
 import { MediaLanguage } from '~/generated/prisma/enums'
 import { PrismaService } from '~/infrastructure/prisma/prisma.service'
 import { MediaService } from '~/modules/media/media.service'
@@ -136,18 +137,28 @@ export class ReviewService {
       throw new NotFoundException('Review not found')
     }
 
-    if (existing.seasonNumber != null) {
-      await this.mediaService.assertSeasonExists(
-        existing.media.mediaType,
-        existing.media.externalId,
-        existing.seasonNumber,
-      )
-    }
+    const eligibleSeasons =
+      existing.seasonNumber != null
+        ? await this.mediaService.assertSeasonExists(
+            existing.media.mediaType,
+            existing.media.externalId,
+            existing.seasonNumber,
+          )
+        : null
 
-    const review = await this.prisma.review.update({
-      where: { id: reviewId },
-      data: dto,
-      include: { media: true },
+    const review = await this.prisma.$transaction(async (tx) => {
+      if (eligibleSeasons) {
+        await this.lockPlannedItem(tx, userId, existing.mediaId)
+      }
+      const updated = await tx.review.update({
+        where: { id: reviewId },
+        data: dto,
+        include: { media: true },
+      })
+      if (eligibleSeasons) {
+        await this.removePlannedIfAllSeasonsRated(tx, userId, existing.mediaId, eligibleSeasons)
+      }
+      return updated
     })
 
     return this.mediaService.localizeMediaRelations(review, language)
@@ -158,15 +169,23 @@ export class ReviewService {
     dto: UpsertReviewDto,
     language: MediaLanguage,
   ): Promise<ReviewItem> {
-    if (dto.seasonNumber != null) {
-      await this.mediaService.assertSeasonExists(dto.mediaType, dto.externalId, dto.seasonNumber)
-    }
+    const eligibleSeasons =
+      dto.seasonNumber != null
+        ? await this.mediaService.assertSeasonExists(
+            dto.mediaType,
+            dto.externalId,
+            dto.seasonNumber,
+          )
+        : null
 
     const media = await this.mediaService.ensureMedia(dto.mediaType, dto.externalId)
 
     const upsertData = omit(dto, ['mediaType', 'externalId'])
 
     const review = await this.prisma.$transaction(async (tx) => {
+      if (eligibleSeasons) {
+        await this.lockPlannedItem(tx, userId, media.id)
+      }
       const hasReview = await tx.review.findFirst({
         where: {
           userId,
@@ -190,12 +209,11 @@ export class ReviewService {
             include: { media: true },
           })
 
-      await tx.plannedItem.deleteMany({
-        where: {
-          mediaId: media.id,
-          userId,
-        },
-      })
+      if (dto.seasonNumber == null) {
+        await tx.plannedItem.deleteMany({ where: { mediaId: media.id, userId } })
+      } else if (eligibleSeasons) {
+        await this.removePlannedIfAllSeasonsRated(tx, userId, media.id, eligibleSeasons)
+      }
 
       return nextReview
     })
@@ -222,6 +240,35 @@ export class ReviewService {
     })
 
     return this.mediaService.localizeMediaRelations(deleted, language)
+  }
+
+  private async lockPlannedItem(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    mediaId: string,
+  ): Promise<void> {
+    await tx.$queryRaw`
+      SELECT id FROM "PlannedItem"
+      WHERE "userId" = ${userId} AND "mediaId" = ${mediaId}
+      FOR UPDATE
+    `
+  }
+
+  private async removePlannedIfAllSeasonsRated(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    mediaId: string,
+    seasonNumbers: number[],
+  ): Promise<void> {
+    const reviews = await tx.review.findMany({
+      where: { userId, mediaId, seasonNumber: { in: seasonNumbers } },
+      select: { seasonNumber: true },
+    })
+    const rated = new Set(reviews.map((review) => review.seasonNumber))
+
+    if (seasonNumbers.every((seasonNumber) => rated.has(seasonNumber))) {
+      await tx.plannedItem.deleteMany({ where: { userId, mediaId } })
+    }
   }
 
   private buildMediaFilter(query: ReviewsQueryDto) {

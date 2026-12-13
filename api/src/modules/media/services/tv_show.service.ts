@@ -112,10 +112,17 @@ export class TvShowService {
     id: string,
     language: MediaLanguage = DEFAULT_MEDIA_LANGUAGE,
   ): Promise<TvShowDetail> {
+    return this.withReleasedSeasons(await this.getByIdWithAllSeasons(id, language))
+  }
+
+  async getByIdWithAllSeasons(
+    id: string,
+    language: MediaLanguage = DEFAULT_MEDIA_LANGUAGE,
+  ): Promise<TvShowDetail> {
     const cacheKey = buildDetailCacheKey('tv', id, language)
 
     const cached = await this.cache.get<TvShowDetail>(cacheKey)
-    if (cached) return this.withReleasedSeasons(cached)
+    if (cached) return cached
 
     const url = new URL(`${this.TMDB_API_URL}/tv/${id}`)
     url.searchParams.set('api_key', this.config.get('TMDB_API_KEY', { infer: true }))
@@ -157,7 +164,7 @@ export class TvShowService {
       }),
     )
 
-    return this.withReleasedSeasons(result)
+    return result
   }
 
   private buildImageUrl(path: string | null | undefined, size: TmdbImageSize): string | null {

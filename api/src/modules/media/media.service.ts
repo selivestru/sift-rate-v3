@@ -161,16 +161,37 @@ export class MediaService {
     mediaType: MediaType,
     externalId: string,
     seasonNumber: number,
-  ): Promise<void> {
+  ): Promise<number[] | null> {
     if (mediaType !== MediaType.TV_SHOW) {
       throw new BadRequestException('Season ratings are only available for TV shows')
     }
 
-    const detail = await this.tvShowService.getById(externalId)
+    const detail = await this.tvShowService.getByIdWithAllSeasons(externalId)
+    const today = new Date().toISOString().slice(0, 10)
+    const isReleased = (airDate: string) => /^\d{4}-\d{2}-\d{2}$/.test(airDate) && airDate <= today
 
-    if (!detail.seasons.some((season) => season.seasonNumber === seasonNumber)) {
+    if (
+      !detail.seasons.some(
+        (season) => season.seasonNumber === seasonNumber && isReleased(season.airDate),
+      )
+    ) {
       throw new BadRequestException('Season not found')
     }
+
+    const seasons = detail.seasons.filter((season) => season.seasonNumber > 0)
+    const seasonNumbers = seasons.map((season) => season.seasonNumber)
+
+    if (
+      detail.status !== 'Ended' ||
+      seasons.length === 0 ||
+      seasons.length !== detail.seasonCount ||
+      new Set(seasonNumbers).size !== seasons.length ||
+      seasons.some((season) => !isReleased(season.airDate))
+    ) {
+      return null
+    }
+
+    return seasonNumbers
   }
 
   async getMediaReviews(
