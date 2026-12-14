@@ -14,8 +14,6 @@ import {
 import { getFirstLetter } from '~/common/utils/getFirstLetter'
 import { useAuthStore, useLogout } from '~/modules/auth'
 
-import { ProfileLocaleSwitcher } from './ProfileLocaleSwitcher'
-
 export const Profile = () => {
   const user = useAuthStore((state) => state.user)
   const { logout } = useLogout()
@@ -48,8 +46,6 @@ export const Profile = () => {
             {shared.settings}
             <Settings />
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <ProfileLocaleSwitcher />
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" className="justify-between" onClick={logout}>
             {shared.logOut}
