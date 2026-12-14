@@ -74,11 +74,9 @@ export const ReviewList = () => {
           )}
         >
           {groupReviewsByMedia(reviews).map((group) => (
-            <ReviewCard
-              key={group.item.id}
-              review={group.item}
-              seasonReviews={group.seasonReviews}
-            />
+            <div key={group.item.id} className="winter-review rounded-xl">
+              <ReviewCard review={group.item} seasonReviews={group.seasonReviews} />
+            </div>
           ))}
         </div>
       )}

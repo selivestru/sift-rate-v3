@@ -1,0 +1,305 @@
+.winter-hat {
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: 2px;
+  width: 39px;
+  height: 30px;
+  pointer-events: none;
+  transform-origin: 52% 85%;
+  transition: transform 350ms ease;
+}
+
+a:hover .winter-hat,
+a:focus-visible .winter-hat {
+  transform: rotate(-10deg) translateY(-1px);
+}
+
+.winter-header {
+  position: relative;
+  align-self: stretch;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 64px;
+  pointer-events: none;
+}
+
+.winter-string {
+  position: relative;
+  width: 178px;
+  max-width: 100%;
+  height: 64px;
+}
+
+.winter-cable {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 64px;
+  overflow: visible;
+}
+
+.winter-light-hanger {
+  position: absolute;
+  left: var(--x);
+  top: calc(var(--y) * 1px);
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  animation: winter-light-sway 5s ease-in-out var(--delay) infinite alternate;
+}
+
+.winter-light-glow {
+  position: absolute;
+  top: -20px;
+  left: -31px;
+  width: 62px;
+  height: 68px;
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 194, 128, 0.48) 0%,
+    rgba(255, 183, 108, 0.19) 27%,
+    rgba(255, 183, 108, 0.05) 52%,
+    transparent 72%
+  );
+  animation: winter-light-breathe 4.6s ease-in-out var(--delay) infinite;
+}
+
+.winter-light-socket {
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  left: -2px;
+  width: 4px;
+  height: 3px;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #4e3424, #b69360 38%, #715032 70%, #443025);
+  box-shadow: 0 1px 2px #0009;
+}
+
+.winter-light-glass {
+  position: absolute;
+  top: 2px;
+  left: -3px;
+  width: 6px;
+  height: 8px;
+  border-radius: 48% 48% 50% 50% / 30% 30% 70% 70%;
+  background:
+    radial-gradient(ellipse at 35% 27%, #fff 0%, #fff8df 10%, transparent 30%),
+    radial-gradient(ellipse at 50% 49%, #fff8df 0%, #ffdda4 38%, #cb9258 90%);
+  box-shadow:
+    0 0 4px rgba(255, 203, 151, 0.9),
+    0 0 12px rgba(255, 184, 117, 0.5),
+    inset -1px -2px 2px #1a112755;
+  animation: winter-light-shine 4.6s ease-in-out var(--delay) infinite;
+}
+
+.winter-light-glass::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 1px;
+  width: 1px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  transform: rotate(12deg);
+}
+
+.winter-ornament {
+  position: absolute;
+  top: 0;
+  left: 99%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  animation: winter-light-sway 6.5s ease-in-out -1s infinite alternate;
+}
+
+.winter-ornament-thread {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 26px;
+  width: 1px;
+  background: linear-gradient(#b1b9bc, #eef3ec, #9daab2);
+}
+
+.winter-ornament-cap {
+  position: absolute;
+  z-index: 1;
+  left: -4px;
+  top: 24px;
+  width: 8px;
+  height: 5px;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #65747f, #e2ebeb 40%, #879aa4 70%, #536570);
+  box-shadow: 0 1px 2px #050a10aa;
+}
+
+.winter-ornament-ball {
+  position: absolute;
+  top: 27px;
+  left: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 29% 20%, #f3ffff 0%, #b7d5dd 4%, transparent 18%),
+    radial-gradient(ellipse at 35% 27%, #8faebd 0%, #45667a 34%, #243d50 67%, #101f30 100%);
+  box-shadow:
+    inset -3px -4px 5px #081320aa,
+    inset 1px 1px 3px #d5f0f099,
+    0 3px 6px #0008;
+}
+
+.winter-ornament-ball::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  width: 6px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  filter: blur(1px);
+  opacity: 0.7;
+  animation: winter-ornament-glint 4.6s ease-in-out infinite alternate;
+}
+
+.winter-ornament-flake {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 12px;
+  height: 12px;
+  color: #e7f5f5;
+  filter: drop-shadow(0 0 1px #e5f7ff);
+}
+
+@keyframes winter-ornament-glint {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+@keyframes winter-light-breathe {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.95);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  52% {
+    opacity: 0.3;
+    transform: scale(0.82);
+  }
+  72% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes winter-light-shine {
+  0%,
+  100% {
+    opacity: 0.83;
+  }
+  20% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0.65;
+  }
+  72% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes winter-light-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .winter-header {
+    position: absolute;
+    top: 0;
+    left: 32%;
+    width: 52%;
+    height: 10px;
+    margin: 0;
+  }
+
+  .winter-cable {
+    height: 9px;
+  }
+
+  .winter-string {
+    width: 100%;
+    height: 10px;
+  }
+
+  .winter-light-hanger {
+    top: calc(var(--y) * 0.14px);
+  }
+
+  .winter-light-socket {
+    top: 0;
+    left: -1px;
+    width: 2px;
+    height: 2px;
+  }
+
+  .winter-light-glass {
+    top: 1px;
+    left: -2px;
+    width: 4px;
+    height: 5px;
+  }
+
+  .winter-light-glass::after {
+    display: none;
+  }
+
+  .winter-light-glow {
+    top: -7px;
+    left: -10px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .winter-ornament {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-hat {
+    transition: none;
+  }
+
+  a:hover .winter-hat,
+  a:focus-visible .winter-hat {
+    transform: none;
+  }
+
+  .winter-light-hanger,
+  .winter-light-glow,
+  .winter-light-glass,
+  .winter-ornament,
+  .winter-ornament-ball::after {
+    animation: none;
+  }
+}

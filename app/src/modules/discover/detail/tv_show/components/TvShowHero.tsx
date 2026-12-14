@@ -49,14 +49,20 @@ export const TvShowHero = ({ show }: TvShowHeroProps) => {
     <div className="relative overflow-hidden rounded-t-2xl max-md:rounded-t-none">
       {show.backdropUrl ? (
         <>
-          <img
-            src={show.backdropUrl}
-            alt=""
+          <div
             aria-hidden
-            className="absolute inset-0 size-full object-cover"
-            loading="eager"
-            fetchPriority="high"
-          />
+            className="absolute inset-x-0 top-0 aspect-[4/3] overflow-hidden sm:aspect-video"
+          >
+            <img
+              src={show.backdropUrl}
+              alt=""
+              aria-hidden
+              className="size-full object-cover object-center"
+              loading="eager"
+              fetchPriority="high"
+            />
+            <div className="from-background absolute inset-x-0 bottom-0 h-24 bg-linear-to-t to-transparent" />
+          </div>
           <div
             aria-hidden
             className="absolute inset-0"

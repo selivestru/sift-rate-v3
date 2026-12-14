@@ -1,0 +1,205 @@
+.winter-scene {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 24% 22% at 10% 104%, #363b706b, transparent),
+    radial-gradient(ellipse 20% 21% at 90% 104%, #383f765c, transparent),
+    linear-gradient(#0b0c14, #111320);
+}
+
+.winter-scene__fir {
+  position: absolute;
+  top: 0;
+  width: clamp(0px, calc(50vw - 477px), 222px);
+  background-size: 100% 100%;
+}
+
+.winter-scene__fir--left {
+  left: 0;
+  aspect-ratio: 222 / 183;
+  background-image: url('./fir-left.webp');
+}
+
+.winter-scene__fir--right {
+  right: 0;
+  aspect-ratio: 222 / 221;
+  background-image: url('./fir-right.webp');
+}
+
+.winter-scene__fir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --light: #fffceb, #ffc28594 23%, #ff9e4921 60%, transparent;
+}
+
+.winter-scene__fir--left::after {
+  background:
+    radial-gradient(13px at 48% 4%, var(--light)), radial-gradient(11px at 22% 24%, var(--light)),
+    radial-gradient(16px at 48% 29%, var(--light));
+}
+
+.winter-scene__fir--right::after {
+  background:
+    radial-gradient(13px at 57% 9%, var(--light)), radial-gradient(14px at 61% 38%, var(--light)),
+    radial-gradient(11px at 43% 31%, var(--light)), radial-gradient(12px at 77% 73%, var(--light));
+}
+
+.winter-scene__snow {
+  position: absolute;
+  inset: calc(-1 * var(--fall)) -32px 0;
+  background-size: auto var(--fall);
+}
+
+.winter-scene__snow--far {
+  --fall: 394px;
+  --drift: 15px;
+  --duration: 27s;
+  background-image: url('./flurry.webp');
+  opacity: 0.79;
+}
+
+.winter-scene__snow--near {
+  --fall: 654px;
+  --drift: -26px;
+  --duration: 23s;
+  background-image: url('./crystals.webp');
+  opacity: 0.75;
+}
+
+@keyframes winter-snowfall {
+  50% {
+    transform: translate(var(--drift), calc(var(--fall) / 2));
+  }
+  to {
+    transform: translateY(var(--fall));
+  }
+}
+
+@keyframes winter-shimmer {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  35% {
+    opacity: 0.92;
+  }
+  72% {
+    opacity: 0.31;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .winter-scene__snow {
+    animation: winter-snowfall var(--duration) linear infinite;
+  }
+
+  .winter-scene__fir::after {
+    animation: winter-shimmer 4s ease-in-out infinite;
+  }
+
+  .winter-scene__fir--right::after {
+    animation-delay: -2s;
+  }
+}
+
+[data-winter] .winter-main {
+  position: relative;
+}
+
+[data-winter] :is(header.app-container, .winter-main > div, .winter-sidebar, .winter-review) {
+  border-color: #2c2d3b;
+  background-color: rgb(18 18 28 / 83%);
+}
+
+[data-winter] header.app-container {
+  background-color: rgb(14 14 24 / 96%);
+}
+
+[data-winter] header.app-container::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  right: 10px;
+  height: 24px;
+  background: url('./ridge.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+[data-winter] .winter-sidebar {
+  background: linear-gradient(transparent 55%, #20213978), rgb(18 18 28 / 50%);
+}
+
+@media (min-width: 48rem) {
+  [data-winter] .winter-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-winter] .winter-sidebar::after {
+    content: '';
+    flex: 1 0 0;
+    min-height: 0;
+    margin: 0 -12px -12px;
+    background: url('./forest.webp') no-repeat bottom left / contain;
+    pointer-events: none;
+  }
+}
+
+[data-winter] .winter-review {
+  position: relative;
+  overflow: visible;
+}
+
+[data-winter] .winter-sidebar-frame::before,
+[data-winter] .winter-main::before,
+[data-winter] .winter-review::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  width: 108px;
+  height: 26px;
+  background: url('./snow-cap.webp') no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+[data-winter] .winter-sidebar-frame::before {
+  left: 0;
+}
+
+[data-winter] .winter-main::before,
+[data-winter] .winter-review::after {
+  right: 0;
+  top: -6px;
+  width: 70px;
+  height: 20px;
+  transform: scaleX(-1);
+}
+
+[data-winter] .winter-review::after {
+  top: -7px;
+  right: -1px;
+  width: min(79px, 33%);
+}
+
+@media (width < 48rem) {
+  .winter-scene__fir,
+  [data-winter] .winter-sidebar-frame::before,
+  [data-winter] .winter-main::before,
+  [data-winter] header.app-container::before {
+    display: none;
+  }
+
+  .winter-scene__snow--far {
+    display: none;
+  }
+
+  [data-winter] .winter-main > div {
+    background-color: rgb(18 18 28 / 68%);
+  }
+}

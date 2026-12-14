@@ -48,6 +48,15 @@ Validated by [`src/common/constants/env.ts`](src/common/constants/env.ts) via `@
 
 See [`app/.env.example`](.env.example).
 
+## Holiday decorations
+
+Set `WINTER_ENABLED` in [`src/modules/winter/winter.config.ts`](src/modules/winter/winter.config.ts) to `true` or `false` for everyone, then rebuild and deploy the app.
+
+The winter artwork uses adapted photos from [Unsplash](https://unsplash.com/license):
+
+- Fir branches: [Aija Sebre](https://unsplash.com/photos/E1_ugiy4T4c), [Mason Mulcahy](https://unsplash.com/photos/En9iL3kmrrs), [Aaron Burden](https://unsplash.com/photos/IIcj-56W_T8).
+- Forest: [Sarah Janes](https://unsplash.com/photos/CnpN4TVqOx0), [jaanu ramesh](https://unsplash.com/photos/U1PcNfHPRZk), [Daniel Eliashevskyi](https://unsplash.com/photos/tw831uVg_0k).
+
 ## Commands
 
 | Command                | Action                                     |

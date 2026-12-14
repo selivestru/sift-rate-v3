@@ -95,7 +95,7 @@ export const FeedReviewCard = ({
           </time>
         </div>
 
-        <div className="bg-card border-border overflow-hidden rounded-xl border">
+        <div className="winter-review bg-card border-border overflow-hidden rounded-xl border">
           <div className="flex gap-3 p-3">
             <Link
               to={detailTo}
