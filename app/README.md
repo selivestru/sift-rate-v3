@@ -50,7 +50,7 @@ See [`app/.env.example`](.env.example).
 
 ## Holiday decorations
 
-Set `WINTER_ENABLED` in [`src/modules/winter/winter.config.ts`](src/modules/winter/winter.config.ts) to `true` or `false` for everyone, then rebuild and deploy the app.
+Winter decorations appear automatically from December 1 through February 28, based on the device's local date when the app loads.
 
 The winter artwork uses adapted photos from [Unsplash](https://unsplash.com/license):
 
