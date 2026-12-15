@@ -52,6 +52,8 @@ See [`app/.env.example`](.env.example).
 
 Winter decorations appear automatically from December 1 through February 28, based on the device's local date when the app loads.
 
+Winter music: [Jingle Bells (Calm)](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100188) by Kevin MacLeod (incompetech.com), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). MP3 transcoding provided by [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Jingle_Bells_(Calm)_(Kevin_MacLeod)_(ISRC_USUAN1100188).oga>).
+
 The winter artwork uses adapted photos from [Unsplash](https://unsplash.com/license):
 
 - Fir branches: [Aija Sebre](https://unsplash.com/photos/E1_ugiy4T4c), [Mason Mulcahy](https://unsplash.com/photos/En9iL3kmrrs), [Aaron Burden](https://unsplash.com/photos/IIcj-56W_T8).

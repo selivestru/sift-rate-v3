@@ -1,10 +1,11 @@
 import { useLocation } from '@tanstack/react-router'
 
 import { SettingsBackLink, SettingsNav } from '~/modules/settings'
+import { ChristmasTree } from '~/modules/winter'
 
 import { Navigation } from './Navigation'
 
-export const Sidebar = () => {
+export const Sidebar = ({ winterEnabled }: { winterEnabled: boolean }) => {
   const pathname = useLocation({ select: (location) => location.pathname })
   const isSettings = pathname.startsWith('/settings')
 
@@ -22,6 +23,7 @@ export const Sidebar = () => {
             <Navigation />
           )}
         </div>
+        {winterEnabled && <ChristmasTree />}
       </aside>
     </div>
   )

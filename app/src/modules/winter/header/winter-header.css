@@ -114,7 +114,7 @@ a:focus-visible .winter-hat {
   width: 0;
   height: 0;
   transform-origin: 0 0;
-  animation: winter-light-sway 6.5s ease-in-out -1s infinite alternate;
+  animation: winter-light-sway 4.8s ease-in-out -1s infinite alternate;
 }
 
 .winter-ornament-thread {
@@ -146,11 +146,11 @@ a:focus-visible .winter-hat {
   height: 26px;
   border-radius: 50%;
   background:
-    radial-gradient(ellipse at 29% 20%, #f3ffff 0%, #b7d5dd 4%, transparent 18%),
-    radial-gradient(ellipse at 35% 27%, #8faebd 0%, #45667a 34%, #243d50 67%, #101f30 100%);
+    radial-gradient(ellipse at 29% 20%, #fff6ee 0%, #ffc8b7 4%, transparent 18%),
+    radial-gradient(ellipse at 35% 27%, #f66b65 0%, #c62f3b 34%, #7f172c 67%, #390b1a 100%);
   box-shadow:
-    inset -3px -4px 5px #081320aa,
-    inset 1px 1px 3px #d5f0f099,
+    inset -3px -4px 5px #320411aa,
+    inset 1px 1px 3px #ffe1d899,
     0 3px 6px #0008;
 }
 

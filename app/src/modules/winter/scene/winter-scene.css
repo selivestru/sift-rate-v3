@@ -13,39 +13,44 @@
 .winter-scene__fir {
   position: absolute;
   top: 0;
-  width: clamp(0px, calc(50vw - 477px), 222px);
-  background-size: 100% 100%;
+  width: clamp(0px, calc(50% - 477px), 222px);
+  height: auto;
 }
 
 .winter-scene__fir--left {
   left: 0;
-  aspect-ratio: 222 / 183;
-  background-image: url('./fir-left.webp');
 }
 
 .winter-scene__fir--right {
   right: 0;
-  aspect-ratio: 222 / 221;
-  background-image: url('./fir-right.webp');
 }
 
-.winter-scene__fir::after {
-  content: '';
+.winter-bauble {
+  transform-box: fill-box;
+  transform-origin: top center;
+  rotate: 0deg;
+}
+
+.winter-tree {
+  position: relative;
+  container-type: size;
+  flex: 1 0 0;
+  min-height: 0;
+  margin: 0 -12px -12px;
+  pointer-events: none;
+}
+
+.winter-tree svg {
   position: absolute;
   inset: 0;
-  --light: #fffceb, #ffc28594 23%, #ff9e4921 60%, transparent;
+  width: 100%;
+  height: 100%;
 }
 
-.winter-scene__fir--left::after {
-  background:
-    radial-gradient(13px at 48% 4%, var(--light)), radial-gradient(11px at 22% 24%, var(--light)),
-    radial-gradient(16px at 48% 29%, var(--light));
-}
-
-.winter-scene__fir--right::after {
-  background:
-    radial-gradient(13px at 57% 9%, var(--light)), radial-gradient(14px at 61% 38%, var(--light)),
-    radial-gradient(11px at 43% 31%, var(--light)), radial-gradient(12px at 77% 73%, var(--light));
+@container (height < 90px) {
+  .winter-tree svg {
+    display: none;
+  }
 }
 
 .winter-scene__snow {
@@ -79,16 +84,37 @@
   }
 }
 
-@keyframes winter-shimmer {
+@keyframes winter-colors {
   0%,
   100% {
-    opacity: 0.05;
+    fill: #ff4658;
   }
-  35% {
-    opacity: 0.92;
+  20% {
+    fill: #ffd052;
   }
-  72% {
-    opacity: 0.31;
+  40% {
+    fill: #41efac;
+  }
+  60% {
+    fill: #449aff;
+  }
+  80% {
+    fill: #bf78ff;
+  }
+}
+
+@keyframes winter-shimmer {
+  50% {
+    opacity: 0.56;
+  }
+}
+
+@keyframes winter-sway {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
   }
 }
 
@@ -97,12 +123,18 @@
     animation: winter-snowfall var(--duration) linear infinite;
   }
 
-  .winter-scene__fir::after {
+  .winter-bulb {
+    animation-name: winter-colors, winter-shimmer;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .winter-star-glow {
     animation: winter-shimmer 4s ease-in-out infinite;
   }
 
-  .winter-scene__fir--right::after {
-    animation-delay: -2s;
+  .winter-bauble {
+    animation: winter-sway ease-in-out infinite alternate;
   }
 }
 
@@ -138,15 +170,6 @@
   [data-winter] .winter-sidebar {
     display: flex;
     flex-direction: column;
-  }
-
-  [data-winter] .winter-sidebar::after {
-    content: '';
-    flex: 1 0 0;
-    min-height: 0;
-    margin: 0 -12px -12px;
-    background: url('./forest.webp') no-repeat bottom left / contain;
-    pointer-events: none;
   }
 }
 

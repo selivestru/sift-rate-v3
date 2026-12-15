@@ -15,7 +15,7 @@ export const Layout = ({ children }: React.PropsWithChildren) => {
     >
       {winterEnabled && <WinterScene />}
       <Header winterEnabled={winterEnabled} />
-      <Main>{children}</Main>
+      <Main winterEnabled={winterEnabled}>{children}</Main>
     </div>
   )
 }
