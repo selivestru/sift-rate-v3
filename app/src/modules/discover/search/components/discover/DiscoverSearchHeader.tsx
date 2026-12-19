@@ -7,10 +7,7 @@ import { PageHeader } from '~/common/ui/PageHeader'
 const sourceByMediaType: Record<MediaType, { name: string; url: string }> = {
   MOVIE: { name: 'TMDB', url: 'https://www.themoviedb.org' },
   TV_SHOW: { name: 'TMDB', url: 'https://www.themoviedb.org' },
-  ALBUM: { name: 'Spotify', url: 'https://open.spotify.com' },
-  TRACK: { name: 'Spotify', url: 'https://open.spotify.com' },
   GAME: { name: 'IGDB', url: 'https://www.igdb.com' },
-  BOOK: { name: 'Google Books', url: 'https://books.google.com' },
 }
 
 interface DiscoverSearchHeaderProps {

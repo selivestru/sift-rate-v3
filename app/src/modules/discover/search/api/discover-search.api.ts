@@ -1,13 +1,10 @@
 import { api } from '~/common/api'
 
 import type {
-  AlbumSearchItem,
-  BookSearchItem,
   DiscoverSearchPageResult,
   DiscoverSearchParams,
   GameSearchItem,
   MovieSearchItem,
-  TrackSearchItem,
   TvSearchItem,
 } from '../types/discover-search.types'
 
@@ -26,7 +23,4 @@ export const discoverSearchApi = {
   searchMovies: (params: DiscoverSearchParams) => search<MovieSearchItem>(params),
   searchTvShows: (params: DiscoverSearchParams) => search<TvSearchItem>(params),
   searchGames: (params: DiscoverSearchParams) => search<GameSearchItem>(params),
-  searchBooks: (params: DiscoverSearchParams) => search<BookSearchItem>(params),
-  searchAlbums: (params: DiscoverSearchParams) => search<AlbumSearchItem>(params),
-  searchTracks: (params: DiscoverSearchParams) => search<TrackSearchItem>(params),
 }

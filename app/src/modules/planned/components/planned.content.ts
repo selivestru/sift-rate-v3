@@ -31,9 +31,9 @@ const plannedContent = {
       ru: 'Пока ничего не запланировано',
     }),
     emptyDescription: t({
-      en: 'Save media you want to watch, play, read, or listen to. It will show up here as your backlog.',
-      uk: 'Зберігайте медіа, які хочете переглянути, пройти, прочитати чи послухати. Тут вони утворять вашу чергу.',
-      ru: 'Сохраняйте медиа, которые хотите посмотреть, пройти, прочитать или послушать. Здесь они станут вашей очередью.',
+      en: 'Save media you want to watch or play. It will show up here as your backlog.',
+      uk: 'Зберігайте медіа, які хочете переглянути чи пройти. Тут вони утворять вашу чергу.',
+      ru: 'Сохраняйте медиа, которые хотите посмотреть или пройти. Здесь они станут вашей очередью.',
     }),
     saved: insert(
       t({

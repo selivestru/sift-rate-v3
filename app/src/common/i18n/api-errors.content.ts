@@ -108,38 +108,6 @@ const apiErrorsContent = {
       uk: 'Немає полів для оновлення',
       ru: 'Нет полей для обновления',
     }),
-    mediaNotFound: t({
-      en: 'Media not found',
-      uk: 'Медіа не знайдено',
-      ru: 'Медиа не найдено',
-    }),
-    mediaMustBeReviewed: t({
-      en: 'Media must be reviewed before adding to a ranked list',
-      uk: 'Перш ніж додати до рейтингового списку, поставте оцінку',
-      ru: 'Прежде чем добавить в рейтинговый список, поставьте оценку',
-    }),
-    listNotFound: t({
-      en: 'List not found',
-      uk: 'Список не знайдено',
-      ru: 'Список не найден',
-    }),
-    itemNotFound: t({
-      en: 'Item not found',
-      uk: 'Елемент не знайдено',
-      ru: 'Элемент не найден',
-    }),
-    mediaAlreadyInList: t({
-      en: 'Media is already in this list',
-      uk: 'Цей запис уже є в списку',
-      ru: 'Эта запись уже есть в списке',
-    }),
-    positionOutOfRange: insert(
-      t({
-        en: 'Position must be between 1 and {{max}}',
-        uk: 'Позиція має бути від 1 до {{max}}',
-        ru: 'Позиция должна быть от 1 до {{max}}',
-      }),
-    ),
     plannedItemExists: t({
       en: 'Planned item already exists',
       uk: 'Цей запис уже в запланованому',
@@ -258,11 +226,6 @@ const apiErrorsContent = {
       en: 'TV show not found',
       uk: 'Серіал не знайдено',
       ru: 'Сериал не найден',
-    }),
-    bookNotFound: t({
-      en: 'Book not found',
-      uk: 'Книгу не знайдено',
-      ru: 'Книга не найдена',
     }),
     gameNotFound: t({
       en: 'Game not found',

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { useIntlayer } from 'react-intlayer'
 
-import { MEDIA_TYPES, mediaDetailRouteByType, mediaTypeMeta } from '~/common/constants/media-type'
+import { mediaDetailRouteByType, mediaTypeMeta } from '~/common/constants/media-type'
 import { useAppLocale } from '~/common/i18n'
 import { Avatar, AvatarFallback, AvatarImage } from '~/common/ui/Avatar'
 import { Badge } from '~/common/ui/Badge'
@@ -34,7 +34,6 @@ export const FeedReviewCard = ({
   const { media, user } = item
   const typeMeta = mediaTypeMeta[media.mediaType]
   const TypeIcon = typeMeta.icon
-  const isMusic = media.mediaType === MEDIA_TYPES.ALBUM || media.mediaType === MEDIA_TYPES.TRACK
   const detailTo = mediaDetailRouteByType[media.mediaType]
   const isPerfect = item.rating === 10
   const isSeasonEvent = item.seasonNumber != null
@@ -104,7 +103,7 @@ export const FeedReviewCard = ({
               className={cn(
                 'bg-muted border-border relative shrink-0 overflow-hidden rounded-lg border outline-none',
                 'focus-visible:ring-ring/40 focus-visible:ring-2',
-                isMusic ? 'aspect-square w-20 sm:w-24' : 'aspect-2/3 w-20 sm:w-24',
+                'aspect-2/3 w-20 sm:w-24',
               )}
             >
               {posterUrl ? (

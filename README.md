@@ -1,14 +1,14 @@
 # SiftRate
 
-**Your media life archive.** Track the movies, shows, games, books, albums and tracks you've lived through — rate them and keep a personal timeline.
+**Your media life archive.** Track the movies, shows and games you've lived through — rate them and keep a personal timeline.
 
 SiftRate is a personal media-life archive rather than a public rating aggregator. You sign in with Google, pick a username, and then search, rate and review media across six types, building a timeline of what you consumed and when.
 
 ## Features
 
-- **Six media types** — movies, TV shows, games, books, albums and tracks, powered by TMDB, OMDb, IGDB, Google Books and Spotify.
+- **Three media types** — movies, TV shows and games, powered by TMDB, OMDb and IGDB.
 - **Ratings & reviews** — rate and write about each item; browse a chronological feed of your activity.
-- **Personal library** — reviews, a ranked list and a planned queue.
+- **Personal library** — reviews and a planned queue.
 - **IMDb import** — bring your existing ratings over.
 - **Localized** — English, Ukrainian and Russian UI.
 - **Google-only auth** — no passwords; cookie sessions backed by Redis.
@@ -52,13 +52,18 @@ bun install
 
 ```bash
 cp .env.example .env
+cp api/.env.example api/.env
+```
+
+Place a valid MinIO license at `docker/minio.license`. PostgreSQL, Redis and MinIO listen on localhost ports `5433`, `6380` and `9000` respectively. The MinIO console uses `9001`.
+
+```bash
 docker compose up -d db redis minio
 ```
 
 ### 3. Run the API
 
 ```bash
-cp api/.env.example api/.env
 cd api
 bun run db:generate
 bun run db:migrate
@@ -92,7 +97,7 @@ Each package has its own example file:
 | Command                       | Action                             |
 | ----------------------------- | ---------------------------------- |
 | `bun install`                 | Install all workspace dependencies |
-| `docker compose up -d`        | Start local infrastructure         |
+| `docker compose up -d db redis minio` | Start local infrastructure         |
 | `cd api && bun run dev`       | API in watch mode                  |
 | `cd app && bun run dev`       | Web app dev server                 |
 | `cd api && bun run db:studio` | Prisma Studio                      |
@@ -101,8 +106,4 @@ See the package READMEs for the full command lists.
 
 ## Deployment
 
-Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the API, migration and app images, pushes them to GitHub Container Registry, and runs migrations and `docker compose up` on the server over SSH.
-
-## License
-
-[MIT](LICENSE)
+Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). CI pins the images to the commit, removes local port mappings and configures the API to use `APP_DB_USER` and `APP_DB_PASSWORD` from the server's root `.env` before running migrations and deploying over SSH.

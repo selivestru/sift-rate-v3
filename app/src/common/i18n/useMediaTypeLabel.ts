@@ -8,9 +8,6 @@ const SINGULAR_KEYS = {
   MOVIE: 'MOVIE_ONE',
   TV_SHOW: 'TV_SHOW_ONE',
   GAME: 'GAME_ONE',
-  BOOK: 'BOOK_ONE',
-  ALBUM: 'ALBUM_ONE',
-  TRACK: 'TRACK_ONE',
 } as const
 
 export const getMediaTypeLabel = (type: MediaType) => {
@@ -34,8 +31,5 @@ export const useMediaTypeLabels = () => {
     MOVIE: content.MOVIE.value,
     TV_SHOW: content.TV_SHOW.value,
     GAME: content.GAME.value,
-    BOOK: content.BOOK.value,
-    ALBUM: content.ALBUM.value,
-    TRACK: content.TRACK.value,
   } as const satisfies Record<MediaType, string>
 }

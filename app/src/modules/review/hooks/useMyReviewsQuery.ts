@@ -14,7 +14,6 @@ interface UseMyReviewsQueryOptions {
   sort?: ReviewSort
   year?: number
   month?: number
-  enabled?: boolean
 }
 
 export const useMyReviewsQuery = (options?: UseMyReviewsQueryOptions) => {
@@ -49,6 +48,5 @@ export const useMyReviewsQuery = (options?: UseMyReviewsQueryOptions) => {
         month: year != null ? month : undefined,
       }),
     getNextPageParam: (lastPage) => lastPage.nextCursor,
-    enabled: options?.enabled ?? true,
   })
 }

@@ -21,4 +21,4 @@ export interface MediaSimilarItem {
   rating: number
 }
 
-export type SimilarMediaType = Extract<MediaType, 'MOVIE' | 'TV_SHOW' | 'GAME' | 'BOOK'>
+export type SimilarMediaType = MediaType

@@ -16,7 +16,6 @@ import { ImportModule } from './modules/import/import.module'
 import { MediaModule } from './modules/media/media.module'
 import { OgModule } from './modules/og/og.module'
 import { PlannedModule } from './modules/planned/planned.module'
-import { RankedListModule } from './modules/ranked-list/ranked-list.module'
 import { ReviewModule } from './modules/review/review.module'
 import { SessionModule } from './modules/session/session.module'
 import { UserModule } from './modules/user/user.module'
@@ -63,7 +62,6 @@ import Redis from 'ioredis'
     UserModule,
     ReviewModule,
     PlannedModule,
-    RankedListModule,
     SessionModule,
     FeedModule,
   ],

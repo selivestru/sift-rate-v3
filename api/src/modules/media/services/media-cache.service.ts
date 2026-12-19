@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common'
 
-import { isStaleAcrossMusicRelease } from '../utils/music-release-boundary'
 import { RedisService } from '~/infrastructure/redis/redis.service'
 
 interface CacheEnvelope<T> {
@@ -8,15 +7,11 @@ interface CacheEnvelope<T> {
   data: T
 }
 
-export interface MediaCacheGetOptions {
-  invalidateAcrossMusicRelease?: boolean
-}
-
 @Injectable()
 export class MediaCacheService {
   constructor(private readonly redis: RedisService) {}
 
-  async get<T>(key: string, options?: MediaCacheGetOptions): Promise<T | undefined> {
+  async get<T>(key: string): Promise<T | undefined> {
     try {
       const raw = await this.redis.get(key)
       if (!raw) return undefined
@@ -25,10 +20,6 @@ export class MediaCacheService {
       if (parsed == null || typeof parsed !== 'object') return undefined
       if (!('cachedAt' in parsed) || typeof parsed.cachedAt !== 'number') return undefined
       if (!('data' in parsed)) return undefined
-
-      if (options?.invalidateAcrossMusicRelease && isStaleAcrossMusicRelease(parsed.cachedAt)) {
-        return undefined
-      }
 
       return parsed.data as T
     } catch {

@@ -2,21 +2,13 @@ import { BadRequestException, Injectable, InternalServerErrorException } from '@
 
 import { MediaByIdParamsDto } from './dto/media-by-id.params'
 import { SearchMediaQueryDto } from './dto/search-media.query'
-import { AlbumService } from './services/album.service'
-import { BookService } from './services/book.service'
 import { GameService } from './services/game.service'
 import { KinopoiskService } from './services/kinopoisk.service'
 import { MovieService } from './services/movie.service'
 import { TmdbLocalizationService } from './services/tmdb-localization.service'
-import { TrackService } from './services/track.service'
 import { TvShowService } from './services/tv_show.service'
 import type { MediaLocalizationSnapshot } from './types/media-localization.types'
-import type {
-  AlbumMetadata,
-  MovieMetadata,
-  TrackMetadata,
-  TvShowMetadata,
-} from './types/media-metadata.types'
+import type { MovieMetadata, TvShowMetadata } from './types/media-metadata.types'
 import { MediaReviewsResponse, MediaSnapshot, MediaStateResponse } from './types/media.types'
 import {
   collectMediaRecords,
@@ -43,10 +35,7 @@ export class MediaService {
     private readonly prisma: PrismaService,
     private readonly movieService: MovieService,
     private readonly tvShowService: TvShowService,
-    private readonly trackService: TrackService,
-    private readonly albumService: AlbumService,
     private readonly gameService: GameService,
-    private readonly bookService: BookService,
     private readonly tmdbLocalizationService: TmdbLocalizationService,
     private readonly kinopoiskService: KinopoiskService,
   ) {}
@@ -57,14 +46,8 @@ export class MediaService {
         return this.movieService.search(query, language)
       case MediaType.TV_SHOW:
         return this.tvShowService.search(query, language)
-      case MediaType.TRACK:
-        return this.trackService.search(query)
-      case MediaType.ALBUM:
-        return this.albumService.search(query)
       case MediaType.GAME:
         return this.gameService.search(query)
-      case MediaType.BOOK:
-        return this.bookService.search(query)
       default:
         throw new BadRequestException('Invalid media type')
     }
@@ -355,14 +338,8 @@ export class MediaService {
         return this.movieService.getById(externalId, language)
       case MediaType.TV_SHOW:
         return this.tvShowService.getById(externalId, language)
-      case MediaType.TRACK:
-        return this.trackService.getById(externalId)
-      case MediaType.ALBUM:
-        return this.albumService.getById(externalId)
       case MediaType.GAME:
         return this.gameService.getById(externalId)
-      case MediaType.BOOK:
-        return this.bookService.getById(externalId)
       default:
         throw new BadRequestException('Invalid media type')
     }
@@ -453,7 +430,6 @@ export class MediaService {
       originalTitle?: string | null
       posterUrl?: string | null
       coverUrl?: string | null
-      spotifyUrl?: string | null
       imdbId?: string | null
     },
   ): MediaSnapshot {
@@ -477,24 +453,10 @@ export class MediaService {
         }
       }
       case MediaType.GAME:
-      case MediaType.BOOK:
         return {
           title: detail.title,
           posterUrl: detail.coverUrl ?? null,
         }
-      case MediaType.ALBUM:
-      case MediaType.TRACK: {
-        const spotifyMetadata: TrackMetadata | AlbumMetadata | null =
-          typeof detail.spotifyUrl === 'string' && detail.spotifyUrl.length > 0
-            ? { spotifyUrl: detail.spotifyUrl }
-            : null
-
-        return {
-          title: detail.title,
-          posterUrl: detail.coverUrl ?? null,
-          metadata: spotifyMetadata,
-        }
-      }
       default:
         throw new BadRequestException('Invalid media type')
     }

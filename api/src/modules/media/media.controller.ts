@@ -1,13 +1,10 @@
 import { Controller, Get, Param, Query } from '@nestjs/common'
 
-import { ArtistByIdParamsDto } from './dto/artist-by-id.params'
-import { ArtistReleasesQueryDto } from './dto/artist-releases.query'
 import { MediaByIdParamsDto } from './dto/media-by-id.params'
 import { MediaTypeParamsDto } from './dto/media-search.params'
 import { PersonByIdParamsDto } from './dto/person-by-id.params'
 import { SearchMediaQueryDto } from './dto/search-media.query'
 import { MediaService } from './media.service'
-import { ArtistService } from './services/artist.service'
 import { PersonService } from './services/person.service'
 import { CurrentLanguage } from '~/common/decorators/current-language.decorator'
 import { CurrentUser } from '~/common/decorators/current-user.decorator'
@@ -19,7 +16,6 @@ import { MediaLanguage } from '~/generated/prisma/enums'
 export class MediaController {
   constructor(
     private readonly mediaService: MediaService,
-    private readonly artistService: ArtistService,
     private readonly personService: PersonService,
   ) {}
 
@@ -37,18 +33,6 @@ export class MediaController {
   @Get('person/:externalId')
   getPersonById(@Param() params: PersonByIdParamsDto, @CurrentLanguage() language: MediaLanguage) {
     return this.personService.getById(params.externalId, language)
-  }
-
-  @Public()
-  @Get('artist/:externalId')
-  getArtistById(@Param() params: ArtistByIdParamsDto) {
-    return this.artistService.getById(params.externalId)
-  }
-
-  @Public()
-  @Get('artist/:externalId/releases')
-  getArtistReleases(@Param() params: ArtistByIdParamsDto, @Query() query: ArtistReleasesQueryDto) {
-    return this.artistService.getReleases(params.externalId, Number(query.offset))
   }
 
   @Public()

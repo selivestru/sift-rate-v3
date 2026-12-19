@@ -26,11 +26,6 @@ const EXACT_MESSAGES: Record<string, ExactApiErrorKey> = {
   'Invalid image': 'invalidImage',
   'Review not found': 'reviewNotFound',
   'No fields to update': 'noFieldsToUpdate',
-  'Media not found': 'mediaNotFound',
-  'Media must be reviewed before adding to a ranked list': 'mediaMustBeReviewed',
-  'List not found': 'listNotFound',
-  'Item not found': 'itemNotFound',
-  'Media is already in this list': 'mediaAlreadyInList',
   'Planned item already exists': 'plannedItemExists',
   'Planned item not found': 'plannedItemNotFound',
   'File exceeds the 5MB limit': 'fileTooLarge',
@@ -53,7 +48,6 @@ const EXACT_MESSAGES: Record<string, ExactApiErrorKey> = {
   'Invalid media type': 'invalidMediaType',
   'Movie not found': 'movieNotFound',
   'TV show not found': 'tvShowNotFound',
-  'Book not found': 'bookNotFound',
   'Game not found': 'gameNotFound',
   'page must be a positive integer': 'pageMustBePositiveInteger',
   'Cannot revoke the current session': 'cannotRevokeCurrentSession',
@@ -67,7 +61,6 @@ const EXACT_MESSAGES: Record<string, ExactApiErrorKey> = {
   'Internal server error': 'fallback',
 }
 
-const POSITION_PATTERN = /^Position must be between 1 and (\d+)$/
 const CSV_MISSING_COLUMNS_PREFIX = 'CSV is missing required columns: '
 const CSV_ROW_LIMIT_PATTERN = /^CSV exceeds the limit of (\d+) rows$/
 
@@ -77,11 +70,6 @@ const translateOne = (message: string): string => {
 
   if (exactKey) {
     return content[exactKey]
-  }
-
-  const positionMatch = POSITION_PATTERN.exec(message)
-  if (positionMatch) {
-    return String(content.positionOutOfRange({ max: positionMatch[1] }))
   }
 
   if (message.startsWith(CSV_MISSING_COLUMNS_PREFIX)) {

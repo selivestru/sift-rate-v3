@@ -6,7 +6,6 @@ export const QUERIES_KEYS = {
   myReviews: ['my-reviews'],
   myReviewStats: (year?: number, month?: number) => ['my-review-stats', year, month],
   mediaReviews: (data: MediaRef) => ['media-reviews', data.mediaType, data.externalId],
-  rankedLists: ['ranked-lists'],
   profile: (username: string) => ['profile', username],
   userActivity: (username: string, selectedYear: number) => [
     'user-activity',

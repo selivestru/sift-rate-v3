@@ -2,7 +2,7 @@ import type { OgPreview } from '../types/og.types'
 
 export const SITE_TITLE = 'SiftRate — your media life archive'
 export const SITE_DESCRIPTION =
-  "Track the movies, shows, games, books and music you've lived through. Rate them, keep a personal timeline, own your media story."
+  "Track the movies, shows and games you've lived through. Rate them, keep a personal timeline, own your media story."
 export const SITE_IMAGE_PATH = '/og-image.png'
 
 const HTML_ESCAPES: Record<string, string> = {

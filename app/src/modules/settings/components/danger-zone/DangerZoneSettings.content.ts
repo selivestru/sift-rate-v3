@@ -14,9 +14,9 @@ const dangerZoneSettingsContent = {
       ru: 'Удаление аккаунта невозможно отменить',
     }),
     warningDescription: t({
-      en: 'Your personal media archive, reviews, ranked lists, planned items, and profile would be permanently removed. Connected sign-in methods would stop working.',
-      uk: 'Ваш особистий медіаархів, рецензії, рейтингові списки, заплановані елементи та профіль буде видалено назавжди. Підключені способи входу перестануть працювати.',
-      ru: 'Ваш личный медиаархив, рецензии, рейтинговые списки, запланированные элементы и профиль будут удалены навсегда. Подключённые способы входа перестанут работать.',
+      en: 'Your personal media archive, reviews, planned items, and profile would be permanently removed. Connected sign-in methods would stop working.',
+      uk: 'Ваш особистий медіаархів, рецензії, заплановані елементи та профіль буде видалено назавжди. Підключені способи входу перестануть працювати.',
+      ru: 'Ваш личный медиаархив, рецензии, запланированные элементы и профиль будут удалены навсегда. Подключённые способы входа перестанут работать.',
     }),
     deleteTitle: t({
       en: 'Delete account',
@@ -33,10 +33,10 @@ const dangerZoneSettingsContent = {
       uk: 'Усі рецензії та оцінки буде видалено',
       ru: 'Все рецензии и оценки будут удалены',
     }),
-    listsRemoved: t({
-      en: 'Ranked lists and planned queue are removed',
-      uk: 'Рейтингові списки та чергу запланованого буде видалено',
-      ru: 'Рейтинговые списки и очередь запланированного будут удалены',
+    plannedRemoved: t({
+      en: 'Your planned queue is removed',
+      uk: 'Чергу запланованого буде видалено',
+      ru: 'Очередь запланированного будет удалена',
     }),
     profileUnavailable: t({
       en: 'Profile and username become unavailable',

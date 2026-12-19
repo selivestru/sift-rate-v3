@@ -13,9 +13,7 @@ root=/home/ubuntu/siftrate
 exec 9>/var/lock/siftrate-deploy.lock
 flock -n 9
 docker_config=$(mktemp -d /tmp/siftrate-docker-auth.XXXXXXXX)
-release_file=$(mktemp /tmp/siftrate-release.XXXXXXXX.yml)
 cleanup() {
-  rm -f -- "$release_file"
   rm -rf -- "$docker_config"
   rm -rf -- "$stage"
 }
@@ -26,23 +24,11 @@ unset registry_token
 for image in siftrate-api siftrate-migrate siftrate-app; do
   docker pull "ghcr.io/selivestru/$image:$revision"
 done
-cat > "$release_file" <<EOF
-services:
-  api:
-    image: ghcr.io/selivestru/siftrate-api:$revision
-  caddy:
-    image: ghcr.io/selivestru/siftrate-app:$revision
-  db-migrate:
-    image: ghcr.io/selivestru/siftrate-migrate:$revision
-EOF
-install -o ubuntu -g ubuntu -m 644 "$stage/docker-compose.yml" "$root/docker-compose.yml"
-install -o ubuntu -g ubuntu -m 644 "$stage/docker-compose.production.yml" "$root/docker-compose.production.yml"
-install -o ubuntu -g ubuntu -m 644 "$stage/docker/Caddyfile.production" "$root/docker/Caddyfile.production"
-install -o ubuntu -g ubuntu -m 644 "$release_file" "$root/docker-compose.release.yml"
 cd "$root"
-compose=(docker compose -f docker-compose.yml -f docker-compose.production.yml -f docker-compose.release.yml)
-"${compose[@]}" config --quiet
-"${compose[@]}" run --rm --no-deps db-migrate
-"${compose[@]}" up -d --no-deps --no-build --pull never --wait --wait-timeout 120 api caddy
+docker compose --project-directory "$root" -f "$stage/docker-compose.yml" --profile tools config --quiet
+install -o ubuntu -g ubuntu -m 644 "$stage/docker-compose.yml" "$root/docker-compose.yml"
+install -o ubuntu -g ubuntu -m 644 "$stage/docker/Caddyfile" "$root/docker/Caddyfile"
+docker compose run --rm -T --no-deps db-migrate
+docker compose up -d --no-deps --no-build --pull never --wait --wait-timeout 120 api caddy
 timeout 60 sh -c 'until curl -fsS https://api.siftrate.com/api/health >/dev/null; do sleep 3; done'
 printf 'Deployment complete for revision %s\n' "$revision"

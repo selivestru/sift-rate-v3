@@ -20,24 +20,16 @@ import { Route as AuthIndexRouteImport } from './routes/auth/index'
 import { Route as AppDiscoverIndexRouteImport } from './routes/_app/discover/index'
 import { Route as AppLibraryIndexRouteImport } from './routes/_app/library/index'
 import { Route as AppLibraryPlannedRouteImport } from './routes/_app/library/planned'
-import { Route as AppLibraryRankedListRouteImport } from './routes/_app/library/ranked-list'
 import { Route as AppLibraryReviewsRouteImport } from './routes/_app/library/reviews'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
 import { Route as AppSettingsAccountRouteImport } from './routes/_app/settings/account'
 import { Route as AppSettingsDangerZoneRouteImport } from './routes/_app/settings/danger-zone'
 import { Route as AuthGoogleCallbackRouteImport } from './routes/auth/google.callback'
-import { Route as AppDiscoverAlbumIndexRouteImport } from './routes/_app/discover/album/index'
-import { Route as AppDiscoverAlbumExternalIdRouteImport } from './routes/_app/discover/album/$externalId'
-import { Route as AppDiscoverArtistExternalIdRouteImport } from './routes/_app/discover/artist/$externalId'
-import { Route as AppDiscoverBookIndexRouteImport } from './routes/_app/discover/book/index'
-import { Route as AppDiscoverBookExternalIdRouteImport } from './routes/_app/discover/book/$externalId'
 import { Route as AppDiscoverGameIndexRouteImport } from './routes/_app/discover/game/index'
 import { Route as AppDiscoverGameExternalIdRouteImport } from './routes/_app/discover/game/$externalId'
 import { Route as AppDiscoverMovieIndexRouteImport } from './routes/_app/discover/movie/index'
 import { Route as AppDiscoverMovieExternalIdRouteImport } from './routes/_app/discover/movie/$externalId'
 import { Route as AppDiscoverPersonExternalIdRouteImport } from './routes/_app/discover/person/$externalId'
-import { Route as AppDiscoverTrackIndexRouteImport } from './routes/_app/discover/track/index'
-import { Route as AppDiscoverTrackExternalIdRouteImport } from './routes/_app/discover/track/$externalId'
 import { Route as AppDiscoverTv_showIndexRouteImport } from './routes/_app/discover/tv_show/index'
 import { Route as AppDiscoverTv_showExternalIdRouteImport } from './routes/_app/discover/tv_show/$externalId'
 import { Route as AppSettingsImportsIndexRouteImport } from './routes/_app/settings/imports/index'
@@ -97,11 +89,6 @@ const AppLibraryPlannedRoute = AppLibraryPlannedRouteImport.update({
   path: '/planned',
   getParentRoute: () => AppLibraryRouteRoute,
 } as any)
-const AppLibraryRankedListRoute = AppLibraryRankedListRouteImport.update({
-  id: '/ranked-list',
-  path: '/ranked-list',
-  getParentRoute: () => AppLibraryRouteRoute,
-} as any)
 const AppLibraryReviewsRoute = AppLibraryReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
@@ -127,34 +114,6 @@ const AuthGoogleCallbackRoute = AuthGoogleCallbackRouteImport.update({
   path: '/google/callback',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const AppDiscoverAlbumIndexRoute = AppDiscoverAlbumIndexRouteImport.update({
-  id: '/discover/album/',
-  path: '/discover/album/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDiscoverAlbumExternalIdRoute =
-  AppDiscoverAlbumExternalIdRouteImport.update({
-    id: '/discover/album/$externalId',
-    path: '/discover/album/$externalId',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppDiscoverArtistExternalIdRoute =
-  AppDiscoverArtistExternalIdRouteImport.update({
-    id: '/discover/artist/$externalId',
-    path: '/discover/artist/$externalId',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppDiscoverBookIndexRoute = AppDiscoverBookIndexRouteImport.update({
-  id: '/discover/book/',
-  path: '/discover/book/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDiscoverBookExternalIdRoute =
-  AppDiscoverBookExternalIdRouteImport.update({
-    id: '/discover/book/$externalId',
-    path: '/discover/book/$externalId',
-    getParentRoute: () => AppRoute,
-  } as any)
 const AppDiscoverGameIndexRoute = AppDiscoverGameIndexRouteImport.update({
   id: '/discover/game/',
   path: '/discover/game/',
@@ -181,17 +140,6 @@ const AppDiscoverPersonExternalIdRoute =
   AppDiscoverPersonExternalIdRouteImport.update({
     id: '/discover/person/$externalId',
     path: '/discover/person/$externalId',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppDiscoverTrackIndexRoute = AppDiscoverTrackIndexRouteImport.update({
-  id: '/discover/track/',
-  path: '/discover/track/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDiscoverTrackExternalIdRoute =
-  AppDiscoverTrackExternalIdRouteImport.update({
-    id: '/discover/track/$externalId',
-    path: '/discover/track/$externalId',
     getParentRoute: () => AppRoute,
   } as any)
 const AppDiscoverTv_showIndexRoute = AppDiscoverTv_showIndexRouteImport.update({
@@ -225,7 +173,6 @@ export interface FileRoutesByFullPath {
   '/$username': typeof AppUsernameRoute
   '/auth/': typeof AuthIndexRoute
   '/library/planned': typeof AppLibraryPlannedRoute
-  '/library/ranked-list': typeof AppLibraryRankedListRoute
   '/library/reviews': typeof AppLibraryReviewsRoute
   '/settings/account': typeof AppSettingsAccountRoute
   '/settings/danger-zone': typeof AppSettingsDangerZoneRoute
@@ -233,20 +180,13 @@ export interface FileRoutesByFullPath {
   '/discover/': typeof AppDiscoverIndexRoute
   '/library/': typeof AppLibraryIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
-  '/discover/album/$externalId': typeof AppDiscoverAlbumExternalIdRoute
-  '/discover/artist/$externalId': typeof AppDiscoverArtistExternalIdRoute
-  '/discover/book/$externalId': typeof AppDiscoverBookExternalIdRoute
   '/discover/game/$externalId': typeof AppDiscoverGameExternalIdRoute
   '/discover/movie/$externalId': typeof AppDiscoverMovieExternalIdRoute
   '/discover/person/$externalId': typeof AppDiscoverPersonExternalIdRoute
-  '/discover/track/$externalId': typeof AppDiscoverTrackExternalIdRoute
   '/discover/tv_show/$externalId': typeof AppDiscoverTv_showExternalIdRoute
   '/settings/imports/imdb': typeof AppSettingsImportsImdbRoute
-  '/discover/album/': typeof AppDiscoverAlbumIndexRoute
-  '/discover/book/': typeof AppDiscoverBookIndexRoute
   '/discover/game/': typeof AppDiscoverGameIndexRoute
   '/discover/movie/': typeof AppDiscoverMovieIndexRoute
-  '/discover/track/': typeof AppDiscoverTrackIndexRoute
   '/discover/tv_show/': typeof AppDiscoverTv_showIndexRoute
   '/settings/imports/': typeof AppSettingsImportsIndexRoute
 }
@@ -256,7 +196,6 @@ export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/auth': typeof AuthIndexRoute
   '/library/planned': typeof AppLibraryPlannedRoute
-  '/library/ranked-list': typeof AppLibraryRankedListRoute
   '/library/reviews': typeof AppLibraryReviewsRoute
   '/settings/account': typeof AppSettingsAccountRoute
   '/settings/danger-zone': typeof AppSettingsDangerZoneRoute
@@ -264,20 +203,13 @@ export interface FileRoutesByTo {
   '/discover': typeof AppDiscoverIndexRoute
   '/library': typeof AppLibraryIndexRoute
   '/settings': typeof AppSettingsIndexRoute
-  '/discover/album/$externalId': typeof AppDiscoverAlbumExternalIdRoute
-  '/discover/artist/$externalId': typeof AppDiscoverArtistExternalIdRoute
-  '/discover/book/$externalId': typeof AppDiscoverBookExternalIdRoute
   '/discover/game/$externalId': typeof AppDiscoverGameExternalIdRoute
   '/discover/movie/$externalId': typeof AppDiscoverMovieExternalIdRoute
   '/discover/person/$externalId': typeof AppDiscoverPersonExternalIdRoute
-  '/discover/track/$externalId': typeof AppDiscoverTrackExternalIdRoute
   '/discover/tv_show/$externalId': typeof AppDiscoverTv_showExternalIdRoute
   '/settings/imports/imdb': typeof AppSettingsImportsImdbRoute
-  '/discover/album': typeof AppDiscoverAlbumIndexRoute
-  '/discover/book': typeof AppDiscoverBookIndexRoute
   '/discover/game': typeof AppDiscoverGameIndexRoute
   '/discover/movie': typeof AppDiscoverMovieIndexRoute
-  '/discover/track': typeof AppDiscoverTrackIndexRoute
   '/discover/tv_show': typeof AppDiscoverTv_showIndexRoute
   '/settings/imports': typeof AppSettingsImportsIndexRoute
 }
@@ -292,7 +224,6 @@ export interface FileRoutesById {
   '/_app/': typeof AppIndexRoute
   '/auth/': typeof AuthIndexRoute
   '/_app/library/planned': typeof AppLibraryPlannedRoute
-  '/_app/library/ranked-list': typeof AppLibraryRankedListRoute
   '/_app/library/reviews': typeof AppLibraryReviewsRoute
   '/_app/settings/account': typeof AppSettingsAccountRoute
   '/_app/settings/danger-zone': typeof AppSettingsDangerZoneRoute
@@ -300,20 +231,13 @@ export interface FileRoutesById {
   '/_app/discover/': typeof AppDiscoverIndexRoute
   '/_app/library/': typeof AppLibraryIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
-  '/_app/discover/album/$externalId': typeof AppDiscoverAlbumExternalIdRoute
-  '/_app/discover/artist/$externalId': typeof AppDiscoverArtistExternalIdRoute
-  '/_app/discover/book/$externalId': typeof AppDiscoverBookExternalIdRoute
   '/_app/discover/game/$externalId': typeof AppDiscoverGameExternalIdRoute
   '/_app/discover/movie/$externalId': typeof AppDiscoverMovieExternalIdRoute
   '/_app/discover/person/$externalId': typeof AppDiscoverPersonExternalIdRoute
-  '/_app/discover/track/$externalId': typeof AppDiscoverTrackExternalIdRoute
   '/_app/discover/tv_show/$externalId': typeof AppDiscoverTv_showExternalIdRoute
   '/_app/settings/imports/imdb': typeof AppSettingsImportsImdbRoute
-  '/_app/discover/album/': typeof AppDiscoverAlbumIndexRoute
-  '/_app/discover/book/': typeof AppDiscoverBookIndexRoute
   '/_app/discover/game/': typeof AppDiscoverGameIndexRoute
   '/_app/discover/movie/': typeof AppDiscoverMovieIndexRoute
-  '/_app/discover/track/': typeof AppDiscoverTrackIndexRoute
   '/_app/discover/tv_show/': typeof AppDiscoverTv_showIndexRoute
   '/_app/settings/imports/': typeof AppSettingsImportsIndexRoute
 }
@@ -328,7 +252,6 @@ export interface FileRouteTypes {
     | '/$username'
     | '/auth/'
     | '/library/planned'
-    | '/library/ranked-list'
     | '/library/reviews'
     | '/settings/account'
     | '/settings/danger-zone'
@@ -336,20 +259,13 @@ export interface FileRouteTypes {
     | '/discover/'
     | '/library/'
     | '/settings/'
-    | '/discover/album/$externalId'
-    | '/discover/artist/$externalId'
-    | '/discover/book/$externalId'
     | '/discover/game/$externalId'
     | '/discover/movie/$externalId'
     | '/discover/person/$externalId'
-    | '/discover/track/$externalId'
     | '/discover/tv_show/$externalId'
     | '/settings/imports/imdb'
-    | '/discover/album/'
-    | '/discover/book/'
     | '/discover/game/'
     | '/discover/movie/'
-    | '/discover/track/'
     | '/discover/tv_show/'
     | '/settings/imports/'
   fileRoutesByTo: FileRoutesByTo
@@ -359,7 +275,6 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/library/planned'
-    | '/library/ranked-list'
     | '/library/reviews'
     | '/settings/account'
     | '/settings/danger-zone'
@@ -367,20 +282,13 @@ export interface FileRouteTypes {
     | '/discover'
     | '/library'
     | '/settings'
-    | '/discover/album/$externalId'
-    | '/discover/artist/$externalId'
-    | '/discover/book/$externalId'
     | '/discover/game/$externalId'
     | '/discover/movie/$externalId'
     | '/discover/person/$externalId'
-    | '/discover/track/$externalId'
     | '/discover/tv_show/$externalId'
     | '/settings/imports/imdb'
-    | '/discover/album'
-    | '/discover/book'
     | '/discover/game'
     | '/discover/movie'
-    | '/discover/track'
     | '/discover/tv_show'
     | '/settings/imports'
   id:
@@ -394,7 +302,6 @@ export interface FileRouteTypes {
     | '/_app/'
     | '/auth/'
     | '/_app/library/planned'
-    | '/_app/library/ranked-list'
     | '/_app/library/reviews'
     | '/_app/settings/account'
     | '/_app/settings/danger-zone'
@@ -402,20 +309,13 @@ export interface FileRouteTypes {
     | '/_app/discover/'
     | '/_app/library/'
     | '/_app/settings/'
-    | '/_app/discover/album/$externalId'
-    | '/_app/discover/artist/$externalId'
-    | '/_app/discover/book/$externalId'
     | '/_app/discover/game/$externalId'
     | '/_app/discover/movie/$externalId'
     | '/_app/discover/person/$externalId'
-    | '/_app/discover/track/$externalId'
     | '/_app/discover/tv_show/$externalId'
     | '/_app/settings/imports/imdb'
-    | '/_app/discover/album/'
-    | '/_app/discover/book/'
     | '/_app/discover/game/'
     | '/_app/discover/movie/'
-    | '/_app/discover/track/'
     | '/_app/discover/tv_show/'
     | '/_app/settings/imports/'
   fileRoutesById: FileRoutesById
@@ -505,13 +405,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLibraryPlannedRouteImport
       parentRoute: typeof AppLibraryRouteRoute
     }
-    '/_app/library/ranked-list': {
-      id: '/_app/library/ranked-list'
-      path: '/ranked-list'
-      fullPath: '/library/ranked-list'
-      preLoaderRoute: typeof AppLibraryRankedListRouteImport
-      parentRoute: typeof AppLibraryRouteRoute
-    }
     '/_app/library/reviews': {
       id: '/_app/library/reviews'
       path: '/reviews'
@@ -547,41 +440,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthGoogleCallbackRouteImport
       parentRoute: typeof AuthRouteRoute
     }
-    '/_app/discover/album/': {
-      id: '/_app/discover/album/'
-      path: '/discover/album'
-      fullPath: '/discover/album/'
-      preLoaderRoute: typeof AppDiscoverAlbumIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/discover/album/$externalId': {
-      id: '/_app/discover/album/$externalId'
-      path: '/discover/album/$externalId'
-      fullPath: '/discover/album/$externalId'
-      preLoaderRoute: typeof AppDiscoverAlbumExternalIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/discover/artist/$externalId': {
-      id: '/_app/discover/artist/$externalId'
-      path: '/discover/artist/$externalId'
-      fullPath: '/discover/artist/$externalId'
-      preLoaderRoute: typeof AppDiscoverArtistExternalIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/discover/book/': {
-      id: '/_app/discover/book/'
-      path: '/discover/book'
-      fullPath: '/discover/book/'
-      preLoaderRoute: typeof AppDiscoverBookIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/discover/book/$externalId': {
-      id: '/_app/discover/book/$externalId'
-      path: '/discover/book/$externalId'
-      fullPath: '/discover/book/$externalId'
-      preLoaderRoute: typeof AppDiscoverBookExternalIdRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/_app/discover/game/': {
       id: '/_app/discover/game/'
       path: '/discover/game'
@@ -615,20 +473,6 @@ declare module '@tanstack/react-router' {
       path: '/discover/person/$externalId'
       fullPath: '/discover/person/$externalId'
       preLoaderRoute: typeof AppDiscoverPersonExternalIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/discover/track/': {
-      id: '/_app/discover/track/'
-      path: '/discover/track'
-      fullPath: '/discover/track/'
-      preLoaderRoute: typeof AppDiscoverTrackIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/discover/track/$externalId': {
-      id: '/_app/discover/track/$externalId'
-      path: '/discover/track/$externalId'
-      fullPath: '/discover/track/$externalId'
-      preLoaderRoute: typeof AppDiscoverTrackExternalIdRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/discover/tv_show/': {
@@ -678,14 +522,12 @@ const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
 
 interface AppLibraryRouteRouteChildren {
   AppLibraryPlannedRoute: typeof AppLibraryPlannedRoute
-  AppLibraryRankedListRoute: typeof AppLibraryRankedListRoute
   AppLibraryReviewsRoute: typeof AppLibraryReviewsRoute
   AppLibraryIndexRoute: typeof AppLibraryIndexRoute
 }
 
 const AppLibraryRouteRouteChildren: AppLibraryRouteRouteChildren = {
   AppLibraryPlannedRoute: AppLibraryPlannedRoute,
-  AppLibraryRankedListRoute: AppLibraryRankedListRoute,
   AppLibraryReviewsRoute: AppLibraryReviewsRoute,
   AppLibraryIndexRoute: AppLibraryIndexRoute,
 }
@@ -719,19 +561,12 @@ interface AppRouteChildren {
   AppUsernameRoute: typeof AppUsernameRoute
   AppIndexRoute: typeof AppIndexRoute
   AppDiscoverIndexRoute: typeof AppDiscoverIndexRoute
-  AppDiscoverAlbumExternalIdRoute: typeof AppDiscoverAlbumExternalIdRoute
-  AppDiscoverArtistExternalIdRoute: typeof AppDiscoverArtistExternalIdRoute
-  AppDiscoverBookExternalIdRoute: typeof AppDiscoverBookExternalIdRoute
   AppDiscoverGameExternalIdRoute: typeof AppDiscoverGameExternalIdRoute
   AppDiscoverMovieExternalIdRoute: typeof AppDiscoverMovieExternalIdRoute
   AppDiscoverPersonExternalIdRoute: typeof AppDiscoverPersonExternalIdRoute
-  AppDiscoverTrackExternalIdRoute: typeof AppDiscoverTrackExternalIdRoute
   AppDiscoverTv_showExternalIdRoute: typeof AppDiscoverTv_showExternalIdRoute
-  AppDiscoverAlbumIndexRoute: typeof AppDiscoverAlbumIndexRoute
-  AppDiscoverBookIndexRoute: typeof AppDiscoverBookIndexRoute
   AppDiscoverGameIndexRoute: typeof AppDiscoverGameIndexRoute
   AppDiscoverMovieIndexRoute: typeof AppDiscoverMovieIndexRoute
-  AppDiscoverTrackIndexRoute: typeof AppDiscoverTrackIndexRoute
   AppDiscoverTv_showIndexRoute: typeof AppDiscoverTv_showIndexRoute
 }
 
@@ -741,19 +576,12 @@ const AppRouteChildren: AppRouteChildren = {
   AppUsernameRoute: AppUsernameRoute,
   AppIndexRoute: AppIndexRoute,
   AppDiscoverIndexRoute: AppDiscoverIndexRoute,
-  AppDiscoverAlbumExternalIdRoute: AppDiscoverAlbumExternalIdRoute,
-  AppDiscoverArtistExternalIdRoute: AppDiscoverArtistExternalIdRoute,
-  AppDiscoverBookExternalIdRoute: AppDiscoverBookExternalIdRoute,
   AppDiscoverGameExternalIdRoute: AppDiscoverGameExternalIdRoute,
   AppDiscoverMovieExternalIdRoute: AppDiscoverMovieExternalIdRoute,
   AppDiscoverPersonExternalIdRoute: AppDiscoverPersonExternalIdRoute,
-  AppDiscoverTrackExternalIdRoute: AppDiscoverTrackExternalIdRoute,
   AppDiscoverTv_showExternalIdRoute: AppDiscoverTv_showExternalIdRoute,
-  AppDiscoverAlbumIndexRoute: AppDiscoverAlbumIndexRoute,
-  AppDiscoverBookIndexRoute: AppDiscoverBookIndexRoute,
   AppDiscoverGameIndexRoute: AppDiscoverGameIndexRoute,
   AppDiscoverMovieIndexRoute: AppDiscoverMovieIndexRoute,
-  AppDiscoverTrackIndexRoute: AppDiscoverTrackIndexRoute,
   AppDiscoverTv_showIndexRoute: AppDiscoverTv_showIndexRoute,
 }
 

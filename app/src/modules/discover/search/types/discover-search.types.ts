@@ -33,23 +33,6 @@ export interface TvSearchItem {
   overview: string
 }
 
-export interface TrackSearchItem {
-  id: string
-  title: string
-  artist: string
-  albumTitle: string
-  coverUrl: string | null
-  duration: number
-}
-
-export interface AlbumSearchItem {
-  id: string
-  title: string
-  artist: string
-  coverUrl: string | null
-  nbTracks: number | null
-}
-
 export interface GameSearchItem {
   id: string
   title: string
@@ -58,17 +41,6 @@ export interface GameSearchItem {
   rating: number | null
   genres: string[]
   platforms: string[]
-}
-
-export interface BookSearchItem {
-  id: string
-  title: string
-  authors: string[]
-  coverUrl: string | null
-  year: string
-  pageCount: number | null
-  categories: string[]
-  rating: number | null
 }
 
 export interface DiscoverSearchConfig<T> {

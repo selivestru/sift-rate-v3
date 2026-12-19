@@ -170,7 +170,7 @@ Hover: `hover:bg-accent hover:text-accent-foreground`
 
 Not `bg-primary/50` or primary soft washes.
 
-**Domain colors on nav config:** `navigation.ts` may define `color` on library children (reviews/lists/planned) and media-type meta for **hubs, heroes, badges, and empty-state icons** — not for sidebar nav chrome. `Navigation.tsx` uses only semantic accent/muted tokens.
+**Domain colors on nav config:** `navigation.ts` may define `color` on library children (reviews/planned) and media-type meta for **hubs, heroes, badges, and empty-state icons** — not for sidebar nav chrome. `Navigation.tsx` uses only semantic accent/muted tokens.
 
 ---
 
@@ -182,13 +182,13 @@ Hierarchy: Label → Input → Description → Error (`text-destructive`).
 
 ## Cards and shells
 
-| Layer                                                          | Recipe                                                                             |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| App chrome (header, sidebar, main)                             | `bg-card border-border rounded-2xl`                                                |
-| Content cards (reviews, lists, planned, search, media reviews) | `bg-card border-border rounded-xl` + quiet `hover:bg-accent`                       |
-| Empty states                                                   | Same card recipe: icon well + title + body + optional primary action               |
-| Dialogs                                                        | `rounded-xl border-border shadow-lg`                                               |
-| Drawer (large shell)                                           | `rounded-2xl border-border shadow-lg`; overlay `bg-black/40` (aligned with dialog) |
+| Layer                                                   | Recipe                                                                             |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| App chrome (header, sidebar, main)                      | `bg-card border-border rounded-2xl`                                                |
+| Content cards (reviews, planned, search, media reviews) | `bg-card border-border rounded-xl` + quiet `hover:bg-accent`                       |
+| Empty states                                            | Same card recipe: icon well + title + body + optional primary action               |
+| Dialogs                                                 | `rounded-xl border-border shadow-lg`                                               |
+| Drawer (large shell)                                    | `rounded-2xl border-border shadow-lg`; overlay `bg-black/40` (aligned with dialog) |
 
 Content cards must **not** use:
 
@@ -216,7 +216,7 @@ Not on full-page washes, nav active states, or other content cards.
 
 ## Library heroes
 
-Shared shell for Reviews / Ranked lists / Planned:
+Shared shell for Reviews / Planned:
 
 | Rule       | Value                                                                      |
 | ---------- | -------------------------------------------------------------------------- |

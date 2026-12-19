@@ -25,21 +25,9 @@ export const useNavLabels = () => {
       label: mediaTypeLabels.TV_SHOW,
       description: content.tvShowDescription.value,
     },
-    '/discover/track': {
-      label: mediaTypeLabels.TRACK,
-      description: content.trackDescription.value,
-    },
-    '/discover/album': {
-      label: mediaTypeLabels.ALBUM,
-      description: content.albumDescription.value,
-    },
     '/discover/game': {
       label: mediaTypeLabels.GAME,
       description: content.gameDescription.value,
-    },
-    '/discover/book': {
-      label: mediaTypeLabels.BOOK,
-      description: content.bookDescription.value,
     },
     '/library': {
       label: content.library.value,
@@ -48,10 +36,6 @@ export const useNavLabels = () => {
     '/library/reviews': {
       label: content.reviews.value,
       description: content.reviewsDescription.value,
-    },
-    '/library/ranked-list': {
-      label: content.rankedLists.value,
-      description: content.rankedListsDescription.value,
     },
     '/library/planned': {
       label: content.planned.value,

@@ -48,9 +48,7 @@ All variables are required unless noted and are validated at startup by the zod 
 | `TMDB_API_KEY`                                                      | Movies and TV metadata                         |
 | `OMDB_API_KEY`                                                      | Ratings metadata                               |
 | `IGDB_CLIENT_ID` / `IGDB_CLIENT_SECRET`                             | Game metadata                                  |
-| `GOOGLE_BOOKS_API_KEY`                                              | Book metadata                                  |
-| `TINYFISH_API_KEY`                                                  | Metadata scraping                              |
-| `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET`                       | Album and track metadata                       |
+| `POISKKINO_API_KEY`                                                 | Kinopoisk ID lookup                            |
 | `S3_ENDPOINT` / `S3_BUCKET` / `S3_REGION`                           | Object storage connection                      |
 | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY`                         | Object storage credentials                     |
 | `S3_PUBLIC_BASE_URL`                                                | Public base URL for stored assets              |
@@ -86,7 +84,7 @@ src/
   generated/prisma/  # generated Prisma client (gitignored)
 ```
 
-Feature modules live under `src/modules/`: `auth`, `feed`, `import`, `media`, `planned`, `ranked-list`, `review`, `session`, `user`.
+Feature modules live under `src/modules/`: `auth`, `feed`, `import`, `media`, `planned`, `review`, `session`, `user`.
 
 ## Auth
 
@@ -94,9 +92,9 @@ Google-only OAuth with server-side cookie sessions (`express-session` + Redis). 
 
 ## Media & data
 
-- Per-type provider services sit under `src/modules/media/services/` (TMDB, OMDb, IGDB, Google Books, Spotify).
+- Per-type provider services sit under `src/modules/media/services/` (TMDB, OMDb, IGDB).
 - Poster ingestion runs asynchronously through BullMQ on Redis.
-- Prisma models: `User`, `Media`, `MediaTranslation`, `Review`, `PlannedItem`, `RankedList`, `RankedItem`, `ImportJob`, `ImportJobRow` — see [`prisma/schema.prisma`](prisma/schema.prisma).
+- Prisma models: `User`, `Media`, `MediaTranslation`, `Review`, `PlannedItem`, `ImportJob`, `ImportJobRow` — see [`prisma/schema.prisma`](prisma/schema.prisma).
 - Prisma errors are mapped to HTTP responses by `PrismaClientExceptionFilter` (`P2002` → 409, `P2025` → 404).
 
 ## Conventions

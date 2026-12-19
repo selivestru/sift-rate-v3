@@ -33,25 +33,10 @@ const navigationContent = {
       uk: 'Серіали та сезони',
       ru: 'Сериалы и сезоны',
     }),
-    trackDescription: t({
-      en: 'Single moments',
-      uk: 'Окремі моменти',
-      ru: 'Отдельные моменты',
-    }),
-    albumDescription: t({
-      en: 'Full listens',
-      uk: 'Повні прослуховування',
-      ru: 'Полные прослушивания',
-    }),
     gameDescription: t({
       en: 'Playthroughs ahead',
       uk: 'Майбутні проходження',
       ru: 'Будущие прохождения',
-    }),
-    bookDescription: t({
-      en: 'Pages and shelves',
-      uk: 'Сторінки та полиці',
-      ru: 'Страницы и полки',
     }),
     library: t({
       en: 'Library',
@@ -73,25 +58,15 @@ const navigationContent = {
       uk: 'Усе, що ви оцінили й описали',
       ru: 'Всё, что вы оценили и описали',
     }),
-    rankedLists: t({
-      en: 'Ranked Lists',
-      uk: 'Рейтинги',
-      ru: 'Рейтинги',
-    }),
-    rankedListsDescription: t({
-      en: 'Ordered rankings you build over time',
-      uk: 'Упорядковані рейтинги, які ви збираєте з часом',
-      ru: 'Упорядоченные рейтинги, которые вы собираете со временем',
-    }),
     planned: t({
       en: 'Planned',
       uk: 'Заплановане',
       ru: 'Запланированное',
     }),
     plannedDescription: t({
-      en: 'What you mean to watch, play, or read next',
-      uk: 'Те, що ви плануєте переглянути, пройти чи прочитати далі',
-      ru: 'То, что вы планируете посмотреть, пройти или прочитать дальше',
+      en: 'What you mean to watch or play next',
+      uk: 'Те, що ви плануєте переглянути чи пройти далі',
+      ru: 'То, что вы планируете посмотреть или пройти дальше',
     }),
   },
 } satisfies Dictionary

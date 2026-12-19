@@ -9,9 +9,9 @@ const deleteAccountDialogContent = {
       ru: 'Удалить аккаунт?',
     }),
     description: t({
-      en: 'This permanently removes your profile, reviews, lists, and media archive. This cannot be undone.',
-      uk: 'Це назавжди видалить ваш профіль, рецензії, списки та медіаархів. Цю дію неможливо скасувати.',
-      ru: 'Это навсегда удалит ваш профиль, рецензии, списки и медиаархив. Это действие нельзя отменить.',
+      en: 'This permanently removes your profile, reviews, planned items, and media archive. This cannot be undone.',
+      uk: 'Це назавжди видалить ваш профіль, рецензії, заплановані елементи та медіаархів. Цю дію неможливо скасувати.',
+      ru: 'Это навсегда удалит ваш профиль, рецензии, запланированные элементы и медиаархив. Это действие нельзя отменить.',
     }),
     deletedToast: t({
       en: 'Your account has been deleted',

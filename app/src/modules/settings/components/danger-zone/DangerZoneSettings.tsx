@@ -46,7 +46,7 @@ export const DangerZoneSettings = () => {
         >
           <ul className="text-muted-foreground list-inside list-disc space-y-1.5 text-sm leading-relaxed">
             <li>{content.reviewsRemoved}</li>
-            <li>{content.listsRemoved}</li>
+            <li>{content.plannedRemoved}</li>
             <li>{content.profileUnavailable}</li>
           </ul>
         </SettingsSection>

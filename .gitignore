@@ -8,7 +8,7 @@ coverage
 *.lockb
 .env
 .env.local
-docker/minio.license
+docker/*.license
 backups/
 .slim
 .intlayer
@@ -24,5 +24,4 @@ backups/
 *.backup
 id_rsa
 id_ed25519
-docker-compose.release.yml
 .playwright-mcp

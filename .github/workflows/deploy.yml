@@ -117,6 +117,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Prepare production Compose
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          yq -i '
+            del(.services.db.ports, .services.redis.ports, .services.minio.ports) |
+            .services.api.environment.DATABASE_URL = "postgres://${APP_DB_USER:?required}:${APP_DB_PASSWORD:?required}@db:5432/${POSTGRES_DB:?required}" |
+            (.services[] | select(.build) | .image) |= sub(":latest$"; ":" + strenv(IMAGE_TAG))
+          ' docker-compose.yml
+
       - name: Deploy over verified SSH
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -142,7 +152,7 @@ jobs:
           remote="$SSH_USER@$SSH_HOST"
           stage="/tmp/siftrate-deploy-$REVISION-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           ssh "${ssh_options[@]}" "$remote" "umask 077; mkdir '$stage'"
-          tar -cf - docker-compose.yml docker-compose.production.yml docker/Caddyfile.production .github/scripts/deploy-server.sh | \
+          tar -cf - docker-compose.yml docker/Caddyfile .github/scripts/deploy-server.sh | \
             ssh "${ssh_options[@]}" "$remote" "tar -xf - -C '$stage'"
           printf '%s\n' "$REGISTRY_TOKEN" | ssh "${ssh_options[@]}" "$remote" \
             "sudo bash '$stage/.github/scripts/deploy-server.sh' '$stage' '$REVISION' '$REGISTRY_USER'"

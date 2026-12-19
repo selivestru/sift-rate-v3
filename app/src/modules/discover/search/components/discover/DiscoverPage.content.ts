@@ -5,14 +5,14 @@ const discoverPageContent = {
   content: {
     title: t({ en: 'Explore the catalog', uk: 'Дослідити каталог', ru: 'Исследовать каталог' }),
     description: t({
-      en: 'Pick a medium and start searching. Six doors into one endless library.',
-      uk: 'Оберіть тип медіа та почніть пошук. Шість дверей до однієї безмежної бібліотеки.',
-      ru: 'Выберите тип медиа и начните поиск. Шесть дверей в одну бесконечную библиотеку.',
+      en: 'Pick a medium and start searching.',
+      uk: 'Оберіть тип медіа та почніть пошук.',
+      ru: 'Выберите тип медиа и начните поиск.',
     }),
     footer: t({
-      en: 'Discover is for finding something new. Your ratings and lists live in Library.',
-      uk: 'Каталог допомагає знаходити нове. Ваші оцінки та списки зберігаються в Бібліотеці.',
-      ru: 'Каталог помогает находить новое. Ваши оценки и списки находятся в Библиотеке.',
+      en: 'Discover is for finding something new. Your reviews and planned items live in Library.',
+      uk: 'Каталог допомагає знаходити нове. Ваші рецензії та заплановані медіа зберігаються в Бібліотеці.',
+      ru: 'Каталог помогает находить новое. Ваши рецензии и запланированные медиа находятся в Библиотеке.',
     }),
   },
 } satisfies Dictionary

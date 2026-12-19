@@ -10,9 +10,6 @@ const MEDIA_TYPE_LABELS: Record<MediaType, string> = {
   MOVIE: 'Movies',
   TV_SHOW: 'TV shows',
   GAME: 'Games',
-  BOOK: 'Books',
-  ALBUM: 'Albums',
-  TRACK: 'Tracks',
 }
 
 const buildReviewSummary = (reviewStats?: ReviewStats) => {

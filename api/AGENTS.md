@@ -4,7 +4,7 @@
 
 - On a fresh checkout and after editing `prisma/schema.prisma`, run `bun run db:generate` before `bun run build` or `bun run dev`. Import from `~/generated/prisma/client`; `src/generated/prisma/` is ignored.
 - Use `bun run db:migrate` for development migrations and `bun run db:deploy` to apply committed migrations. `bun run db:reset` runs `prisma db push --force-reset` and destroys data.
-- Boot validates `api/.env` against `src/app/config/env.config.ts`. The template's blank Spotify credentials fail validation. Add new keys to the schema and template; read via `ConfigService<EnvConfig, true>` with `config.get('KEY', { infer: true })`.
+- Boot validates `api/.env` against `src/app/config/env.config.ts`. Add new keys to the schema and template; read via `ConfigService<EnvConfig, true>` with `config.get('KEY', { infer: true })`.
 - No `test` script: run a `node:test` spec directly with `bun test ./test/person-detail.spec.ts` (substitute the target path). `bun run build` excludes `test/`; `lint:check` includes it, but `format:check` only covers `src/**/*.ts`.
 
 ## Request handling

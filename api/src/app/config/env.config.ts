@@ -19,12 +19,7 @@ export const envSchema = z.object({
   OMDB_API_KEY: z.string(),
   IGDB_CLIENT_ID: z.string(),
   IGDB_CLIENT_SECRET: z.string(),
-  GOOGLE_BOOKS_API_KEY: z.string(),
-  TINYFISH_API_KEY: z.string(),
   POISKKINO_API_KEY: z.string(),
-
-  SPOTIFY_CLIENT_ID: z.string().min(1),
-  SPOTIFY_CLIENT_SECRET: z.string().min(1),
 
   S3_ENDPOINT: z.url(),
   S3_BUCKET: z.string().min(1),

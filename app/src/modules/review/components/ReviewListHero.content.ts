@@ -4,9 +4,9 @@ const reviewListHeroContent = {
   key: 'review-list-hero',
   content: {
     description: t({
-      en: 'Ratings and notes that map what you watch, read, play, and hear.',
-      uk: 'Оцінки й нотатки про те, що ви дивитеся, читаєте, граєте та слухаєте.',
-      ru: 'Оценки и заметки о том, что вы смотрите, читаете, во что играете и что слушаете.',
+      en: 'Ratings and notes on movies, TV shows, and games.',
+      uk: 'Оцінки й нотатки про фільми, серіали та ігри.',
+      ru: 'Оценки и заметки о фильмах, сериалах и играх.',
     }),
     loadingReviewCount: t({
       en: 'Loading review count',

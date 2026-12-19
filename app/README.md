@@ -90,7 +90,7 @@ src/
     theme/             # ThemeProvider
   modules/             # feature modules
     auth/ discover/ feed/ import/ library/ planned/
-    profile/ ranked-list/ review/ settings/ user/
+    profile/ review/ settings/ user/
 ```
 
 Feature code lives in `src/modules/<name>/` and is re-exported through each module's `index.ts` barrel. `~/` is aliased to `src/`.
@@ -104,8 +104,8 @@ Routes are declared as files under `src/app/routes/`; the tree in `src/app/route
 | Auth             | `/auth`, `/auth/google/callback`                                               |
 | Complete profile | `/complete-profile`                                                            |
 | Home             | `/`                                                                            |
-| Discover         | `/discover`, `/discover/{movie,tv_show,game,book,album,track}/$externalId`     |
-| Library          | `/library`, `/library/reviews`, `/library/ranked-list`, `/library/planned`     |
+| Discover         | `/discover`, `/discover/{movie,tv_show,game}/$externalId`                      |
+| Library          | `/library`, `/library/reviews`, `/library/planned`                             |
 | Settings         | `/settings`, `/settings/account`, `/settings/imports`, `/settings/danger-zone` |
 | Profile          | `/$username`                                                                   |
 

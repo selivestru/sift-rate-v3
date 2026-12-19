@@ -1,5 +1,3 @@
-import { getNextMusicReleaseBoundaryMs } from './music-release-boundary'
-
 export const SEARCH_CACHE_TTL_SECONDS = 24 * 3600
 
 export const DETAIL_CACHE_TTL_SECONDS = {
@@ -17,9 +15,9 @@ const STANDARD_AGE_DAYS_MAX = 365
 const HOT_MOVIE_STATUSES = new Set(['Rumored', 'Planned', 'In Production', 'Post Production'])
 const ACTIVE_TV_STATUSES = new Set(['Pilot', 'In Production', 'Returning Series'])
 
-export type SearchCacheKind = 'movie' | 'tv' | 'game' | 'book' | 'track' | 'album'
+export type SearchCacheKind = 'movie' | 'tv' | 'game'
 
-export type DetailCacheKind = SearchCacheKind | 'person' | 'artist'
+export type DetailCacheKind = SearchCacheKind | 'person'
 
 const normalizeSearchQuery = (query: string) => query.trim().toLowerCase().replace(/\s+/g, ' ')
 
@@ -77,7 +75,7 @@ export const resolveDetailTtlSeconds = ({
   const releaseMs = parsePartialDateToMs(releaseDate)
 
   if (releaseMs == null) {
-    return kind === 'book' ? DETAIL_CACHE_TTL_SECONDS.stable : DETAIL_CACHE_TTL_SECONDS.standard
+    return DETAIL_CACHE_TTL_SECONDS.standard
   }
 
   const ageDays = (nowMs - releaseMs) / DAY_MS
@@ -87,21 +85,4 @@ export const resolveDetailTtlSeconds = ({
   if (ageDays < STANDARD_AGE_DAYS_MAX) return DETAIL_CACHE_TTL_SECONDS.standard
 
   return DETAIL_CACHE_TTL_SECONDS.stable
-}
-
-export const secondsUntilNextMusicReleaseBoundary = (nowMs: number = Date.now()): number =>
-  Math.max(1, Math.ceil((getNextMusicReleaseBoundaryMs(nowMs) - nowMs) / 1000))
-
-export const resolveMusicDetailTtlSeconds = (
-  releaseDate?: string | null,
-  nowMs: number = Date.now(),
-): number => {
-  const releaseMs = parsePartialDateToMs(releaseDate)
-  const ageDays = releaseMs == null ? null : (nowMs - releaseMs) / DAY_MS
-
-  if (ageDays == null || ageDays <= FRESH_AGE_DAYS_MAX) {
-    return Math.min(DETAIL_CACHE_TTL_SECONDS.hot, secondsUntilNextMusicReleaseBoundary(nowMs))
-  }
-
-  return DETAIL_CACHE_TTL_SECONDS.standard
 }

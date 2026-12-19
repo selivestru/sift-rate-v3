@@ -1,5 +1,11 @@
 name: siftrate
 
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 networks:
   siftrate:
     driver: bridge
@@ -13,6 +19,7 @@ volumes:
 
 services:
   db:
+    logging: *logging
     image: docker.io/library/postgres:18.6
     restart: unless-stopped
     environment:
@@ -20,7 +27,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - pg_data:/var/lib/postgresql
     networks:
@@ -33,12 +40,13 @@ services:
       start_period: 10s
 
   redis:
+    logging: *logging
     image: docker.io/library/redis:8.10.1-alpine
     restart: unless-stopped
     command:
       ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
     ports:
-      - "127.0.0.1:6379:6379"
+      - "127.0.0.1:6380:6379"
     volumes:
       - redis_data:/data
     networks:
@@ -50,6 +58,7 @@ services:
       retries: 5
 
   minio:
+    logging: *logging
     image: quay.io/minio/aistor/minio:RELEASE.2026-08-07T18-34-35Z
     restart: unless-stopped
     command:
@@ -84,7 +93,9 @@ services:
       start_period: 10s
 
   api:
+    logging: *logging
     image: ghcr.io/selivestru/siftrate-api:latest
+    pull_policy: never
     build:
       context: .
       dockerfile: api/Dockerfile
@@ -118,7 +129,9 @@ services:
       - siftrate
 
   caddy:
+    logging: *logging
     image: ghcr.io/selivestru/siftrate-app:latest
+    pull_policy: never
     build:
       context: .
       dockerfile: app/Dockerfile
@@ -126,7 +139,6 @@ services:
     ports:
       - "80:80"
       - "443:443"
-      - "443:443/udp"
     volumes:
       - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -137,7 +149,9 @@ services:
       - siftrate
 
   db-migrate:
+    logging: *logging
     image: ghcr.io/selivestru/siftrate-migrate:latest
+    pull_policy: never
     build:
       context: .
       dockerfile: api/Dockerfile

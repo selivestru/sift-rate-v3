@@ -1,4 +1,4 @@
-import { CalendarCheck, Compass, Cup, Home, Library, Star, type IconComponent } from 'reicon-react'
+import { CalendarCheck, Compass, Home, Library, Star, type IconComponent } from 'reicon-react'
 
 import type { FileRoutesByTo } from '~/app/routeTree.gen'
 import type { User } from '~/modules/auth'
@@ -45,32 +45,11 @@ export const navItems: NavItemConfig[] = [
         description: 'Series and seasons',
       },
       {
-        to: '/discover/track',
-        params: { mediaType: mediaTypeToSlug.TRACK },
-        label: mediaTypeMeta.TRACK.label,
-        icon: mediaTypeMeta.TRACK.icon,
-        description: 'Single moments',
-      },
-      {
-        to: '/discover/album',
-        params: { mediaType: mediaTypeToSlug.ALBUM },
-        label: mediaTypeMeta.ALBUM.label,
-        icon: mediaTypeMeta.ALBUM.icon,
-        description: 'Full listens',
-      },
-      {
         to: '/discover/game',
         params: { mediaType: mediaTypeToSlug.GAME },
         label: mediaTypeMeta.GAME.label,
         icon: mediaTypeMeta.GAME.icon,
         description: 'Playthroughs ahead',
-      },
-      {
-        to: '/discover/book',
-        params: { mediaType: mediaTypeToSlug.BOOK },
-        label: mediaTypeMeta.BOOK.label,
-        icon: mediaTypeMeta.BOOK.icon,
-        description: 'Pages and shelves',
       },
     ],
   },
@@ -90,18 +69,10 @@ export const navItems: NavItemConfig[] = [
         show: (user) => !!user,
       },
       {
-        to: '/library/ranked-list',
-        label: 'Ranked Lists',
-        icon: Cup,
-        description: 'Ordered rankings you build over time',
-        color: '#3B82F6',
-        show: (user) => !!user,
-      },
-      {
         to: '/library/planned',
         label: 'Planned',
         icon: CalendarCheck,
-        description: 'What you mean to watch, play, or read next',
+        description: 'What you mean to watch or play next',
         color: '#10B981',
         show: (user) => !!user,
       },
@@ -134,5 +105,4 @@ export const discoverChildren = discoverNav.children ?? []
 export const libraryChildren = libraryNav.children ?? []
 
 export const reviewsNavItem = requireNavItem('/library/reviews')
-export const rankedListNavItem = requireNavItem('/library/ranked-list')
 export const plannedNavItem = requireNavItem('/library/planned')

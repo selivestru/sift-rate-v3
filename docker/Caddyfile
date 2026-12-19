@@ -7,7 +7,16 @@ api.siftrate.com {
 }
 
 s3.siftrate.com {
-	reverse_proxy minio:9000
+	@storage {
+		method GET HEAD
+		path /storage/*
+	}
+	handle @storage {
+		reverse_proxy minio:9000
+	}
+	handle {
+		respond "Not Found" 404
+	}
 }
 
 siftrate.com {
@@ -15,7 +24,7 @@ siftrate.com {
 
 	@mediaPreview {
 		import linkPreviewBots
-		path_regexp media ^/discover/(movie|tv_show|game|book|album|track)/[^/]+$
+		path_regexp media ^/discover/(movie|tv_show|game)/[^/]+$
 	}
 
 	@profilePreview {

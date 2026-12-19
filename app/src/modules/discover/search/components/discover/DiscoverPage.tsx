@@ -24,7 +24,7 @@ export const DiscoverPage = () => {
         description={content.description.value}
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {discoverChildren.map((item) => {
           const slug = item.params?.mediaType as MediaTypeSlug
           const meta = mediaTypeMeta[getMediaTypeFromSlug(slug)]

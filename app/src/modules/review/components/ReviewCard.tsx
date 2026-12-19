@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useIntlayer } from 'react-intlayer'
 import { Calendar, CrownStar, Pen, Star, Trash6 } from 'reicon-react'
 
-import { MEDIA_TYPES, mediaDetailRouteByType, mediaTypeMeta } from '~/common/constants/media-type'
+import { mediaDetailRouteByType, mediaTypeMeta } from '~/common/constants/media-type'
 import { useAppLocale } from '~/common/i18n'
 import { Badge } from '~/common/ui/Badge'
 import { Button } from '~/common/ui/Button'
@@ -29,7 +29,6 @@ export const ReviewCard = ({ review, seasonReviews }: ReviewCardProps) => {
   const typeMeta = mediaTypeMeta[media.mediaType]
   const accent = typeMeta.color
   const TypeIcon = typeMeta.icon
-  const isMusic = media.mediaType === MEDIA_TYPES.ALBUM || media.mediaType === MEDIA_TYPES.TRACK
   const detailTo = mediaDetailRouteByType[media.mediaType]
   const hasContent = Boolean(review.content?.trim())
   const isPerfect = review.rating === 10
@@ -104,9 +103,7 @@ export const ReviewCard = ({ review, seasonReviews }: ReviewCardProps) => {
         className={cn(
           'bg-muted group/poster relative z-px w-full shrink-0 overflow-hidden rounded-lg border border-border outline-none h-fit',
           'focus-visible:ring-2 focus-visible:ring-(--card-accent)/40',
-          isMusic
-            ? 'aspect-square max-h-56 sm:max-h-none sm:size-36 md:size-42'
-            : 'aspect-2/3 max-h-64 sm:max-h-none sm:w-36 md:w-42',
+          'aspect-2/3 max-h-64 sm:max-h-none sm:w-36 md:w-42',
         )}
       >
         {media.posterUrl ? (

@@ -18,21 +18,6 @@ const mediaTypeContent = {
       uk: 'Ігри',
       ru: 'Игры',
     }),
-    BOOK: t({
-      en: 'Books',
-      uk: 'Книги',
-      ru: 'Книги',
-    }),
-    ALBUM: t({
-      en: 'Albums',
-      uk: 'Альбоми',
-      ru: 'Альбомы',
-    }),
-    TRACK: t({
-      en: 'Tracks',
-      uk: 'Треки',
-      ru: 'Треки',
-    }),
     MOVIE_ONE: t({
       en: 'Movie',
       uk: 'Фільм',
@@ -47,21 +32,6 @@ const mediaTypeContent = {
       en: 'Game',
       uk: 'Гра',
       ru: 'Игра',
-    }),
-    BOOK_ONE: t({
-      en: 'Book',
-      uk: 'Книга',
-      ru: 'Книга',
-    }),
-    ALBUM_ONE: t({
-      en: 'Album',
-      uk: 'Альбом',
-      ru: 'Альбом',
-    }),
-    TRACK_ONE: t({
-      en: 'Track',
-      uk: 'Трек',
-      ru: 'Трек',
     }),
   },
 } satisfies Dictionary

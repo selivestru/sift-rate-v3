@@ -30,33 +30,6 @@ const discoverSearchContent = {
       }),
       placeholder: t({ en: 'Search games…', uk: 'Шукати ігри…', ru: 'Искать игры…' }),
     },
-    BOOK: {
-      title: t({ en: 'Find books', uk: 'Знайти книги', ru: 'Найти книги' }),
-      description: t({
-        en: 'Search pages and shelves for your archive.',
-        uk: 'Шукайте сторінки та полиці для свого архіву.',
-        ru: 'Ищите книги для своего архива.',
-      }),
-      placeholder: t({ en: 'Search books…', uk: 'Шукати книги…', ru: 'Искать книги…' }),
-    },
-    ALBUM: {
-      title: t({ en: 'Find albums', uk: 'Знайти альбоми', ru: 'Найти альбомы' }),
-      description: t({
-        en: 'Search full listens to keep in your life.',
-        uk: 'Шукайте альбоми, які хочеться зберегти у своєму житті.',
-        ru: 'Ищите альбомы, которые хочется сохранить в своей жизни.',
-      }),
-      placeholder: t({ en: 'Search albums…', uk: 'Шукати альбоми…', ru: 'Искать альбомы…' }),
-    },
-    TRACK: {
-      title: t({ en: 'Find tracks', uk: 'Знайти треки', ru: 'Найти треки' }),
-      description: t({
-        en: 'Search single moments worth remembering.',
-        uk: 'Шукайте окремі моменти, які варто запам’ятати.',
-        ru: 'Ищите отдельные моменты, которые стоит запомнить.',
-      }),
-      placeholder: t({ en: 'Search tracks…', uk: 'Шукати треки…', ru: 'Искать треки…' }),
-    },
   },
 } satisfies Dictionary
 
